@@ -3,8 +3,8 @@ import { TryOnError, generateTryOn } from "@/features/try-on/virtual-try-on";
 import { getProductBySlug } from "@/lib/products";
 
 // POST /api/try-on — nhận ảnh người + mẫu áo đã chọn, trả về ảnh AI (JPEG).
-// AI thường mất 20–60 giây, cho phép tối đa 3 phút.
-export const maxDuration = 180;
+// AI (Gemini) thường mất 10–30 giây; virtual-try-on.ts tự huỷ sau 90 giây nên cho tối đa 2 phút.
+export const maxDuration = 120;
 
 const MAX_PHOTO_BYTES = 10 * 1024 * 1024; // 10MB
 

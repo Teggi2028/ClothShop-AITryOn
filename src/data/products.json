@@ -17,6 +17,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "smart",
     "isNew": true,
     "featured": true,
     "createdAt": "2026-06-24T06:42:06+00:00",
@@ -49,6 +50,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "smart",
     "isNew": true,
     "featured": true,
     "createdAt": "2026-06-24T06:41:06+00:00",
@@ -80,6 +82,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": true,
     "featured": false,
     "createdAt": "2026-06-24T06:40:06+00:00",
@@ -118,6 +121,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": true,
     "featured": false,
     "createdAt": "2026-06-24T06:40:06+00:00",
@@ -149,6 +153,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": true,
     "featured": false,
     "createdAt": "2026-06-24T06:40:06+00:00",
@@ -180,6 +185,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": true,
     "featured": false,
     "createdAt": "2026-06-24T06:40:06+00:00",
@@ -211,6 +217,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": true,
     "featured": false,
     "createdAt": "2026-06-24T06:39:07+00:00",
@@ -243,6 +250,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": true,
     "featured": false,
     "createdAt": "2026-06-24T06:39:07+00:00",
@@ -296,6 +304,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": true,
     "featured": false,
     "createdAt": "2026-06-24T06:38:06+00:00",
@@ -326,6 +335,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": true,
     "featured": true,
     "createdAt": "2026-10-29T03:12:03+00:00",
@@ -364,6 +374,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "body",
     "isNew": true,
     "featured": true,
     "createdAt": "2026-05-06T04:49:09+00:00",
@@ -429,6 +440,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": true,
     "featured": true,
     "createdAt": "2026-05-08T07:26:03+00:00",
@@ -474,6 +486,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": true,
     "featured": false,
     "createdAt": "2026-06-24T06:40:06+00:00",
@@ -513,6 +526,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": true,
     "featured": false,
     "createdAt": "2026-06-24T06:37:06+00:00",
@@ -544,6 +558,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "body",
     "isNew": true,
     "featured": true,
     "createdAt": "2026-05-06T04:50:09+00:00",
@@ -609,6 +624,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": false,
     "featured": true,
     "createdAt": "2025-11-20T02:40:08+00:00",
@@ -653,6 +669,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": false,
     "featured": true,
     "createdAt": "2025-11-12T08:53:17+00:00",
@@ -705,6 +722,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "body",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-11-12T08:53:17+00:00",
@@ -771,6 +789,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "body",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-11-12T08:53:17+00:00",
@@ -829,6 +848,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-11-17T03:50:01+00:00",
@@ -874,6 +894,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-11-17T03:24:49+00:00",
@@ -925,6 +946,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-11-17T03:24:49+00:00",
@@ -970,6 +992,7 @@
       "XXXL"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-10-27T08:31:07+00:00",
@@ -1021,6 +1044,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-11-04T08:47:22+00:00",
@@ -1058,6 +1082,7 @@
       "XXXL"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-11-04T08:49:37+00:00",
@@ -1102,6 +1127,7 @@
       "XXXL"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-10-29T11:05:12+00:00",
@@ -1153,6 +1179,7 @@
       "XXXL"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-10-29T11:03:39+00:00",
@@ -1198,6 +1225,7 @@
       "XXXL"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-10-27T02:29:27+00:00",
@@ -1250,6 +1278,7 @@
       "XXXL"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-10-27T02:24:06+00:00",
@@ -1302,6 +1331,7 @@
       "XXXL"
     ],
     "sleeve": "long",
+    "fit": "body",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-10-14T08:57:21+00:00",
@@ -1353,6 +1383,7 @@
       "XXXL"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-10-10T08:18:16+00:00",
@@ -1390,6 +1421,7 @@
       "XXXL"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-10-10T08:19:48+00:00",
@@ -1442,6 +1474,7 @@
       "XXXL"
     ],
     "sleeve": "long",
+    "fit": "body",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-10-10T08:26:42+00:00",
@@ -1494,6 +1527,7 @@
       "XXXL"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-10-13T06:09:37+00:00",
@@ -1532,6 +1566,7 @@
       "XXXL"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-10-18T04:58:08+00:00",
@@ -1590,6 +1625,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "loose",
     "isNew": true,
     "featured": false,
     "createdAt": "2026-05-07T01:23:26+00:00",
@@ -1642,6 +1678,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "body",
     "isNew": true,
     "featured": false,
     "createdAt": "2026-05-06T04:49:09+00:00",
@@ -1708,6 +1745,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "body",
     "isNew": true,
     "featured": false,
     "createdAt": "2026-05-06T04:51:09+00:00",
@@ -1767,6 +1805,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": true,
     "featured": false,
     "createdAt": "2026-05-18T07:52:06+00:00",
@@ -1819,6 +1858,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": true,
     "featured": false,
     "createdAt": "2026-10-07T03:20:07+00:00",
@@ -1856,6 +1896,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": true,
     "featured": false,
     "createdAt": "2026-05-06T09:07:14+00:00",
@@ -1894,6 +1935,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "body",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-05-06T04:51:09+00:00",
@@ -1952,6 +1994,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": true,
     "featured": false,
     "createdAt": "2026-05-07T07:34:06+00:00",
@@ -2004,6 +2047,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": true,
     "featured": false,
     "createdAt": "2026-06-16T06:14:10+00:00",
@@ -2057,6 +2101,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": true,
     "featured": false,
     "createdAt": "2026-06-24T06:38:06+00:00",
@@ -2087,6 +2132,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "smart",
     "isNew": true,
     "featured": false,
     "createdAt": "2026-05-21T08:47:11+00:00",
@@ -2125,6 +2171,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "body",
     "isNew": true,
     "featured": false,
     "createdAt": "2026-05-06T04:52:09+00:00",
@@ -2184,6 +2231,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": true,
     "featured": false,
     "createdAt": "2026-05-08T03:51:18+00:00",
@@ -2229,6 +2277,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-05-06T09:07:14+00:00",
@@ -2275,6 +2324,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "smart",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-06-24T06:41:06+00:00",
@@ -2313,6 +2363,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "body",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-05-06T04:50:09+00:00",
@@ -2378,6 +2429,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-05-24T03:36:06+00:00",
@@ -2423,6 +2475,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-05-08T03:12:18+00:00",
@@ -2482,6 +2535,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "body",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-05-06T04:50:09+00:00",
@@ -2548,6 +2602,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-05-07T07:34:06+00:00",
@@ -2600,6 +2655,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-05-08T03:12:18+00:00",
@@ -2659,6 +2715,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:37:36+00:00",
@@ -2712,6 +2769,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-06-18T09:52:04+00:00",
@@ -2743,6 +2801,7 @@
       "3XL"
     ],
     "sleeve": "none",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-09-12T04:16:09+00:00",
@@ -2787,6 +2846,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-01-13T08:53:10+00:00",
@@ -2838,6 +2898,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": true,
     "createdAt": "2025-12-25T04:05:05+00:00",
@@ -2890,6 +2951,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-07-13T03:33:23+00:00",
@@ -2963,6 +3025,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-09-07T02:21:20+00:00",
@@ -3001,6 +3064,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-05-08T03:11:18+00:00",
@@ -3053,6 +3117,7 @@
       "43"
     ],
     "sleeve": "long",
+    "fit": "relaxed",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:34:36+00:00",
@@ -3106,6 +3171,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "smart",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-06-18T09:52:04+00:00",
@@ -3137,6 +3203,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-05-24T03:48:06+00:00",
@@ -3195,6 +3262,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": true,
     "createdAt": "2025-12-30T04:49:05+00:00",
@@ -3240,6 +3308,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-06-18T09:52:04+00:00",
@@ -3271,6 +3340,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-20T03:44:18+00:00",
@@ -3324,6 +3394,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:30:36+00:00",
@@ -3383,6 +3454,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:37:36+00:00",
@@ -3415,6 +3487,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:34:36+00:00",
@@ -3452,6 +3525,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-01T07:11:15+00:00",
@@ -3504,6 +3578,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-20T03:42:18+00:00",
@@ -3557,6 +3632,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "smart",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:37:36+00:00",
@@ -3595,6 +3671,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:36:36+00:00",
@@ -3626,6 +3703,7 @@
       "43"
     ],
     "sleeve": "long",
+    "fit": "relaxed",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:33:37+00:00",
@@ -3657,6 +3735,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-20T03:39:18+00:00",
@@ -3708,6 +3787,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-01-02T03:15:21+00:00",
@@ -3745,6 +3825,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-01-02T03:15:21+00:00",
@@ -3782,6 +3863,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-25T04:05:05+00:00",
@@ -3826,6 +3908,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-24T06:22:19+00:00",
@@ -3865,6 +3948,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-04-02T04:50:08+00:00",
@@ -3903,6 +3987,7 @@
       "43"
     ],
     "sleeve": "long",
+    "fit": "relaxed",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-04-02T07:51:06+00:00",
@@ -3940,6 +4025,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-25T04:05:05+00:00",
@@ -3986,6 +4072,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:29:36+00:00",
@@ -4018,6 +4105,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:34:36+00:00",
@@ -4050,6 +4138,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-04-02T04:50:08+00:00",
@@ -4082,6 +4171,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-04-02T04:50:08+00:00",
@@ -4121,6 +4211,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:35:36+00:00",
@@ -4160,6 +4251,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-04-06T08:30:16+00:00",
@@ -4206,6 +4298,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-04-02T04:50:08+00:00",
@@ -4250,6 +4343,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "smart",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-01-02T03:15:21+00:00",
@@ -4294,6 +4388,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-01T07:12:15+00:00",
@@ -4338,6 +4433,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-01T07:12:15+00:00",
@@ -4390,6 +4486,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-24T06:23:19+00:00",
@@ -4443,6 +4540,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "smart",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:35:36+00:00",
@@ -4482,6 +4580,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:34:36+00:00",
@@ -4514,6 +4613,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:34:36+00:00",
@@ -4546,6 +4646,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-01-13T06:55:08+00:00",
@@ -4585,6 +4686,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "smart",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-01-13T06:55:07+00:00",
@@ -4615,6 +4717,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-24T06:23:19+00:00",
@@ -4661,6 +4764,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "smart",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:35:36+00:00",
@@ -4692,6 +4796,7 @@
       "43"
     ],
     "sleeve": "short",
+    "fit": "relaxed",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:33:37+00:00",
@@ -4736,6 +4841,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "smart",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-01-02T03:15:21+00:00",
@@ -4780,6 +4886,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-01-02T03:15:21+00:00",
@@ -4824,6 +4931,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-25T04:04:05+00:00",
@@ -4870,6 +4978,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:35:36+00:00",
@@ -4909,6 +5018,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "smart",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-01-13T06:55:07+00:00",
@@ -4940,6 +5050,7 @@
       "43"
     ],
     "sleeve": "short",
+    "fit": "relaxed",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-01-13T06:55:08+00:00",
@@ -4978,6 +5089,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-11-19T06:45:43+00:00",
@@ -5030,6 +5142,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-01-13T06:55:07+00:00",
@@ -5062,6 +5175,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:33:37+00:00",
@@ -5093,6 +5207,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-11-19T06:46:47+00:00",
@@ -5137,6 +5252,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-18T03:17:49+00:00",
@@ -5174,6 +5290,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-04T02:16:36+00:00",
@@ -5220,6 +5337,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "smart",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:35:36+00:00",
@@ -5259,6 +5377,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:30:36+00:00",
@@ -5298,6 +5417,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:34:36+00:00",
@@ -5336,6 +5456,7 @@
       "43"
     ],
     "sleeve": "short",
+    "fit": "relaxed",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:29:36+00:00",
@@ -5374,6 +5495,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-01-13T06:55:07+00:00",
@@ -5404,6 +5526,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-01T07:12:15+00:00",
@@ -5450,6 +5573,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-01-13T06:54:07+00:00",
@@ -5488,6 +5612,7 @@
       "43"
     ],
     "sleeve": "short",
+    "fit": "relaxed",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:33:37+00:00",
@@ -5526,6 +5651,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-01-13T06:56:07+00:00",
@@ -5557,6 +5683,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-03-10T03:42:03+00:00",
@@ -5587,6 +5714,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-01T07:10:15+00:00",
@@ -5632,6 +5760,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-11-19T06:47:42+00:00",
@@ -5684,6 +5813,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-30T04:45:05+00:00",
@@ -5723,6 +5853,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:36:36+00:00",
@@ -5755,6 +5886,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:30:36+00:00",
@@ -5787,6 +5919,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:34:36+00:00",
@@ -5819,6 +5952,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:34:36+00:00",
@@ -5858,6 +5992,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:33:37+00:00",
@@ -5890,6 +6025,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:33:37+00:00",
@@ -5922,6 +6058,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "smart",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:31:37+00:00",
@@ -5975,6 +6112,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:31:36+00:00",
@@ -6020,6 +6158,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:36:36+00:00",
@@ -6072,6 +6211,7 @@
       "43"
     ],
     "sleeve": "short",
+    "fit": "relaxed",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:32:36+00:00",
@@ -6110,6 +6250,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-01-13T06:55:07+00:00",
@@ -6142,6 +6283,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:31:36+00:00",
@@ -6174,6 +6316,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-03-10T03:42:03+00:00",
@@ -6206,6 +6349,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "smart",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:32:36+00:00",
@@ -6238,6 +6382,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:31:36+00:00",
@@ -6284,6 +6429,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-01-13T06:55:07+00:00",
@@ -6316,6 +6462,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "smart",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:29:36+00:00",
@@ -6347,6 +6494,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:32:36+00:00",
@@ -6378,6 +6526,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:32:36+00:00",
@@ -6417,6 +6566,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "smart",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-01-13T06:56:07+00:00",
@@ -6448,6 +6598,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-20T03:42:18+00:00",
@@ -6508,6 +6659,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:30:36+00:00",
@@ -6560,6 +6712,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-20T03:38:18+00:00",
@@ -6612,6 +6765,7 @@
       "43"
     ],
     "sleeve": "short",
+    "fit": "relaxed",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:31:36+00:00",
@@ -6644,6 +6798,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "smart",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:32:36+00:00",
@@ -6683,6 +6838,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "smart",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:32:36+00:00",
@@ -6714,6 +6870,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:32:36+00:00",
@@ -6752,6 +6909,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "loose",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-20T03:39:18+00:00",
@@ -6790,6 +6948,7 @@
       "43"
     ],
     "sleeve": "short",
+    "fit": "relaxed",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:36:36+00:00",
@@ -6829,6 +6988,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:33:37+00:00",
@@ -6868,6 +7028,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:29:36+00:00",
@@ -6900,6 +7061,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:35:36+00:00",
@@ -6951,6 +7113,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-01T07:11:15+00:00",
@@ -7004,6 +7167,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:33:37+00:00",
@@ -7049,6 +7213,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-01T07:10:15+00:00",
@@ -7079,6 +7244,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-30T04:49:05+00:00",
@@ -7123,6 +7289,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-25T04:06:05+00:00",
@@ -7174,6 +7341,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-30T04:49:05+00:00",
@@ -7233,6 +7401,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:36:36+00:00",
@@ -7264,6 +7433,7 @@
       "43"
     ],
     "sleeve": "short",
+    "fit": "relaxed",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:32:36+00:00",
@@ -7302,6 +7472,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:36:36+00:00",
@@ -7339,6 +7510,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-11-19T07:17:41+00:00",
@@ -7378,6 +7550,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:30:36+00:00",
@@ -7416,6 +7589,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:30:36+00:00",
@@ -7483,6 +7657,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "smart",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-01-27T07:14:05+00:00",
@@ -7536,6 +7711,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:36:36+00:00",
@@ -7567,6 +7743,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:36:36+00:00",
@@ -7619,6 +7796,7 @@
       "43"
     ],
     "sleeve": "short",
+    "fit": "relaxed",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:32:36+00:00",
@@ -7664,6 +7842,7 @@
       "43"
     ],
     "sleeve": "short",
+    "fit": "relaxed",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:29:36+00:00",
@@ -7702,6 +7881,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-11-19T07:18:41+00:00",
@@ -7740,6 +7920,7 @@
       "44"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T03:30:36+00:00",
@@ -7792,6 +7973,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-11-19T07:17:41+00:00",
@@ -7837,6 +8019,7 @@
       "43"
     ],
     "sleeve": "long",
+    "fit": "relaxed",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-01-27T07:13:05+00:00",
@@ -7903,6 +8086,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-03-12T03:34:15+00:00",
@@ -7934,6 +8118,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-03-12T03:33:15+00:00",
@@ -7965,6 +8150,7 @@
       "43"
     ],
     "sleeve": "long",
+    "fit": "relaxed",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-03-12T02:13:14+00:00",
@@ -7996,6 +8182,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-11-17T03:13:22+00:00",
@@ -8026,6 +8213,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-11-13T03:05:01+00:00",
@@ -8070,6 +8258,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-03-03T03:01:04+00:00",
@@ -8122,6 +8311,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-02-26T09:59:06+00:00",
@@ -8187,6 +8377,7 @@
       "XXXL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-05-22T11:09:54+00:00",
@@ -8231,6 +8422,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-02-26T09:58:06+00:00",
@@ -8275,6 +8467,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-02-26T10:11:06+00:00",
@@ -8319,6 +8512,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-02-26T09:58:06+00:00",
@@ -8363,6 +8557,7 @@
       "3XL"
     ],
     "sleeve": "short",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-02-26T09:58:06+00:00",
@@ -8407,6 +8602,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-02-11T02:26:06+00:00",
@@ -8445,6 +8641,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-02-09T02:10:04+00:00",
@@ -8482,6 +8679,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "smart",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-02-09T02:09:04+00:00",
@@ -8526,6 +8724,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-02-05T02:30:04+00:00",
@@ -8563,6 +8762,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-10-22T02:43:07+00:00",
@@ -8621,6 +8821,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-11-04T08:52:36+00:00",
@@ -8672,6 +8873,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-29T09:18:13+00:00",
@@ -8710,6 +8912,7 @@
       "43"
     ],
     "sleeve": "long",
+    "fit": "relaxed",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-01-26T02:31:16+00:00",
@@ -8747,6 +8950,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-01-24T03:59:33+00:00",
@@ -8791,6 +8995,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-01-24T03:59:33+00:00",
@@ -8842,6 +9047,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-01-21T03:03:01+00:00",
@@ -8886,6 +9092,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-01-14T07:13:04+00:00",
@@ -8916,6 +9123,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-12T02:04:09+00:00",
@@ -8946,6 +9154,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-01-13T08:42:09+00:00",
@@ -8990,6 +9199,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-01-13T08:43:09+00:00",
@@ -9027,6 +9237,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-01-13T08:42:09+00:00",
@@ -9071,6 +9282,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-01-13T08:42:09+00:00",
@@ -9108,6 +9320,7 @@
       "2XL"
     ],
     "sleeve": "long",
+    "fit": "loose",
     "isNew": false,
     "featured": false,
     "createdAt": "2026-01-13T07:46:08+00:00",
@@ -9147,6 +9360,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-30T07:53:02+00:00",
@@ -9186,6 +9400,7 @@
       "44"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-30T07:54:02+00:00",
@@ -9230,6 +9445,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-29T03:41:21+00:00",
@@ -9274,6 +9490,7 @@
       "2XL"
     ],
     "sleeve": "long",
+    "fit": "loose",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-29T02:22:20+00:00",
@@ -9318,6 +9535,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "smart",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-27T03:55:24+00:00",
@@ -9362,6 +9580,7 @@
       "2XL"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-22T02:26:36+00:00",
@@ -9413,6 +9632,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-11-28T04:11:20+00:00",
@@ -9451,6 +9671,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-08T03:08:11+00:00",
@@ -9495,6 +9716,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "regular",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-08T02:42:07+00:00",
@@ -9532,6 +9754,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-12-01T08:56:12+00:00",
@@ -9576,6 +9799,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-09-27T06:29:19+00:00",
@@ -9606,6 +9830,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-11-22T02:57:57+00:00",
@@ -9651,6 +9876,7 @@
       "3XL"
     ],
     "sleeve": "long",
+    "fit": "slim",
     "isNew": false,
     "featured": false,
     "createdAt": "2025-11-21T08:06:21+00:00",

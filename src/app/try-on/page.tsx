@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ColorFamily, Fit } from "@/data/catalog";
 import { TryOnStudio } from "@/features/try-on/TryOnStudio";
 import { getCategories, getProducts } from "@/lib/products";
 
@@ -17,9 +18,11 @@ export default async function TryOnPage({ searchParams }: PageProps<"/try-on">) 
         category: p.category.slug,
         price: p.price,
         sizes: p.sizes.split(","),
+        fit: p.fit as Fit,
         colors: p.colors.map((c) => ({
           key: c.key,
           name: c.name,
+          family: c.family as ColorFamily,
           hex: c.hex,
           image: c.image,
         })),
@@ -27,6 +30,7 @@ export default async function TryOnPage({ searchParams }: PageProps<"/try-on">) 
       categories={categories.map((c) => ({ slug: c.slug, name: c.name }))}
       initialSlug={typeof params.product === "string" ? params.product : undefined}
       initialColor={typeof params.color === "string" ? params.color : undefined}
+      debug={params.debug === "1"}
     />
   );
 }

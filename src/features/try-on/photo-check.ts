@@ -1,10 +1,25 @@
-// Kiểm tra ảnh TRƯỚC khi gửi cho AI: ảnh có thấy rõ vai và hông không?
-// Mô hình thử đồ được huấn luyện bằng ảnh thấy từ đầu đến hông. Ảnh chỉ có mặt (webcam quá gần)
-// làm AI khoanh sai vùng áo → mặc sai màu/sai kiểu, lại tốn lượt GPU miễn phí.
+// Kiểm tra ảnh TRƯỚC khi gửi cho AI: trong ảnh có người không?
+// Trước 24/11/2026 (mô hình IDM-VTON) phải thấy rõ vai và bụng vì AI cần khoanh vùng áo. Gemini không cần
+// khoanh vùng nên chỉ còn chặn ảnh không có người (đỡ tốn tiền vô ích). Các mô hình ở đây cũng dùng để đo dáng.
 // Dùng MediaPipe Pose Landmarker (của Google), chạy NGAY TRÊN TRÌNH DUYỆT, không gửi ảnh đi đâu.
 // Tài liệu: https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker/web_js
 
-import { FilesetResolver, type NormalizedLandmark, PoseLandmarker } from "@mediapipe/tasks-vision";
+import { FaceLandmarker, FilesetResolver, type NormalizedLandmark, PoseLandmarker } from "@mediapipe/tasks-vision";
+
+// MediaPipe (bản WASM) in MỌI thông báo qua console.error, kể cả thông báo bình thường như
+// "INFO: Created TensorFlow Lite XNNPACK delegate for CPU." → Next.js (chế độ dev) tưởng là lỗi và hiện khung đỏ.
+// Hạ mức các dòng thông tin/cảnh báo đó (INFO:…, I0000/W0000 … của thư viện glog) xuống console.info/warn;
+// lỗi thật (E…, F…, chữ khác) vẫn đi console.error như cũ. Chỉ chạy trên trình duyệt, cài một lần.
+if (typeof window !== "undefined" && !(console.error as { mediapipeFiltered?: boolean }).mediapipeFiltered) {
+  const original = console.error.bind(console);
+  const filtered = (...args: unknown[]) => {
+    const first = args[0];
+    if (typeof first === "string" && /^(INFO:|I\d{4} )/.test(first)) return console.info(...args);
+    if (typeof first === "string" && /^(WARNING:|W\d{4} )/.test(first)) return console.warn(...args);
+    original(...args);
+  };
+  console.error = Object.assign(filtered, { mediapipeFiltered: true });
+}
 
 // Phiên bản phải trùng với package.json để file .wasm khớp với code JS
 const WASM_URL = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.0/wasm";
@@ -14,13 +29,19 @@ const MODEL_URL =
 
 export type RunningMode = "VIDEO" | "IMAGE";
 
-export async function createPoseLandmarker(runningMode: RunningMode) {
+export async function createPoseLandmarker(runningMode: RunningMode, { segmentation = false } = {}) {
   const vision = await FilesetResolver.forVisionTasks(WASM_URL);
   const options = (delegate: "GPU" | "CPU") => ({
     baseOptions: { modelAssetPath: MODEL_URL, delegate },
     runningMode,
     numPoses: 1,
+    // Xuất thêm mặt nạ người (segmentation mask) để đo dáng — chỉ bản dùng cho việc đo dáng mới bật,
+    // vì bật thì nặng máy (features/stylist/analyze-photo.ts)
+    outputSegmentationMasks: segmentation,
   });
+  // Bản có mask chạy bằng CPU: mỗi ảnh chỉ nhận diện 1 lần nên vẫn nhanh, và trên một số máy việc chép
+  // mask từ card đồ hoạ về bị lỗi (WebGL báo "glReadPixels: Invalid format and type combination").
+  if (segmentation) return PoseLandmarker.createFromOptions(vision, options("CPU"));
   try {
     // Ưu tiên chạy bằng card đồ hoạ (nhanh hơn nhiều)
     return await PoseLandmarker.createFromOptions(vision, options("GPU"));
@@ -30,26 +51,23 @@ export async function createPoseLandmarker(runningMode: RunningMode) {
   }
 }
 
-// Chỉ số các điểm cần dùng (xem hình 33 điểm trong tài liệu MediaPipe)
-const LM = { leftShoulder: 11, rightShoulder: 12, leftHip: 23, rightHip: 24 } as const;
+// 478 điểm trên khuôn mặt — dùng để tìm vùng má khi đo tông da (features/stylist/skin-tone.ts).
+// Chỉ chạy trên ảnh tĩnh (CPU, cùng lý do như trên). Model ~3.6MB, chỉ tải khi có ảnh cần phân tích.
+const FACE_MODEL_URL =
+  "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
 
-// Toạ độ MediaPipe từ 0 đến 1 (tính theo khung ảnh). Điểm nằm ngoài ảnh vẫn được "đoán" ra
-// nhưng toạ độ < 0 hoặc > 1 và độ tin cậy (visibility) thấp.
-function isVisible(p: NormalizedLandmark | undefined) {
-  return !!p && (p.visibility ?? 0) > 0.5 && p.x >= 0 && p.x <= 1 && p.y >= 0 && p.y <= 1;
+export async function createFaceLandmarker() {
+  const vision = await FilesetResolver.forVisionTasks(WASM_URL);
+  return FaceLandmarker.createFromOptions(vision, {
+    baseOptions: { modelAssetPath: FACE_MODEL_URL, delegate: "CPU" },
+    runningMode: "IMAGE",
+    numFaces: 1,
+  });
 }
 
-/** Trả về câu nhắc nếu ảnh chưa đạt, hoặc null nếu ảnh dùng được. */
+/** Trả về câu nhắc nếu ảnh không dùng được, hoặc null nếu ảnh dùng được. */
 export function framingIssue(landmarks: NormalizedLandmark[] | undefined): string | null {
+  // MediaPipe không tìm thấy dáng người nào (ảnh phong cảnh, ảnh áo, quá tối…)
   if (!landmarks) return "Không thấy người trong ảnh.";
-  if (!isVisible(landmarks[LM.leftShoulder]) || !isVisible(landmarks[LM.rightShoulder])) {
-    return "Chưa thấy rõ hai vai — hãy lùi ra xa camera hơn.";
-  }
-  // Hông hay bị áo rộng che nên độ tin cậy thấp (đo thực tế ~0.4) dù vẫn nằm trong ảnh
-  // → chỉ xét VỊ TRÍ hông. Ảnh chỉ thấy mặt: hông được đoán ở y ≈ 1.4 (ngoài khung).
-  const hipY = (landmarks[LM.leftHip].y + landmarks[LM.rightHip].y) / 2;
-  if (hipY > 1) {
-    return "Chưa thấy hông — hãy lùi ra xa để thấy từ đầu đến hông.";
-  }
   return null;
 }

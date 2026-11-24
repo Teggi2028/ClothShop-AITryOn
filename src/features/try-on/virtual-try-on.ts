@@ -1,25 +1,29 @@
-import { Client } from "@gradio/client";
+import { GoogleGenAI } from "@google/genai";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
+import type { CategorySlug } from "@/data/catalog";
 
 // Thử đồ bằng AI — CHỈ chạy ở server (dùng file hệ thống + khoá bí mật).
-// Mô hình IDM-VTON chạy miễn phí trên Hugging Face Space: nhận ảnh người + ảnh áo,
-// trả về ảnh người đó đang mặc áo. GPU dùng chung nên có hàng chờ và hạn mức theo ngày.
-// Thêm HF_TOKEN (token đọc của tài khoản Hugging Face) vào .env.local để có hạn mức riêng.
+// Dùng Gemini "Nano Banana" của Google: gửi ảnh người + ảnh áo + câu lệnh, AI trả về ảnh người đó mặc áo.
+// Khác IDM-VTON (dùng trước 24/11/2026): không cần khoanh vùng áo nên ảnh ngồi gần laptop, chỉ thấy tới ngực vẫn dùng được.
+// Trả phí theo lượt (~$0.037/lượt, nạp trước trên Google AI Studio). Khoá đặt ở GEMINI_API_KEY trong .env.local.
+// Tài liệu: https://ai.google.dev/gemini-api/docs/image-generation
 
-const SPACE = "yisol/IDM-VTON";
-const TIMEOUT_MS = 150_000;
-// Mô hình làm việc ở khung 3:4 (768×1024)
+// "Nano Banana 2.1": rẻ nhất ($0.0336/ảnh 1K) mà vẫn ghép nhiều ảnh tốt. Bản Lite không hợp ghép nhiều ảnh.
+const MODEL = "gemini-nano-banana-2.1";
+const TIMEOUT_MS = 90_000;
+// Khung ảnh áo gửi đi (3:4, nền trắng)
 const WIDTH = 768;
 const HEIGHT = 1024;
 
-// Mô hình hiểu mô tả tiếng Anh → đổi danh mục sang câu mô tả ngắn
-const GARMENT_DESCRIPTIONS: Record<string, string> = {
+// Mô hình hiểu mô tả tiếng Anh tốt nhất → đổi danh mục sang câu mô tả ngắn.
+// Khoá theo CategorySlug: đổi/thêm danh mục mà quên sửa ở đây thì TypeScript báo lỗi.
+const GARMENT_DESCRIPTIONS: Record<CategorySlug, string> = {
   "so-mi": "a men's button-up shirt",
   polo: "a men's polo shirt",
   thun: "a men's t-shirt",
-  "ao-len": "a men's knit sweater",
+  "ao-ni": "a men's sweatshirt",
   "ao-khoac": "a men's jacket",
 };
 
@@ -32,18 +36,31 @@ export class TryOnError extends Error {
   }
 }
 
-// Giữ một kết nối dùng chung cho mọi lượt; kết nối hỏng thì lần sau tạo lại
-let clientPromise: Promise<Client> | null = null;
+// Tạo một lần rồi dùng chung. new GoogleGenAI() chỉ ghi nhớ khoá, chưa kết nối mạng nên không cần await.
+let ai: GoogleGenAI | null = null;
 
-function getClient() {
-  const token = process.env.HF_TOKEN?.trim();
-  clientPromise ??= Client.connect(SPACE, token?.startsWith("hf_") ? { token: token as `hf_${string}` } : {}).catch(
-    (e) => {
-      clientPromise = null;
-      throw e;
-    },
-  );
-  return clientPromise;
+function getAi() {
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey) {
+    console.error("[try-on] Thiếu GEMINI_API_KEY trong .env.local");
+    throw new TryOnError("Phòng thử AI chưa được cấu hình. Bạn quay lại sau nhé.", 500);
+  }
+  ai ??= new GoogleGenAI({ apiKey });
+  return ai;
+}
+
+// Câu lệnh cho AI. Nói rõ ảnh nào là gì, chỉ thay áo, giữ nguyên mọi thứ khác (mẹo trong tài liệu của Google).
+// Câu "chỉ thấy một phần người" giúp ảnh webcam chụp gần vẫn dùng được.
+function buildPrompt(category: string) {
+  const garment = GARMENT_DESCRIPTIONS[category as CategorySlug] ?? "a men's top";
+  return [
+    `The first image is a photo of a person. The second image is ${garment} on a white background.`,
+    "Edit the first image so the person is wearing exactly this garment, replacing only their current top.",
+    "Keep the garment's colour, pattern, fabric texture, collar, buttons, pockets and logo identical to the second image, with a natural fit and realistic folds.",
+    "Keep the person's face, hair, skin tone, body shape, pose, hands, trousers, background, framing and lighting exactly the same.",
+    "If the photo shows only part of the body, dress only the visible part and do not extend the image.",
+    "Photorealistic result.",
+  ].join(" ");
 }
 
 export async function generateTryOn({
@@ -57,33 +74,41 @@ export async function generateTryOn({
 }) {
   const [personImage, garmentImage] = await Promise.all([preparePerson(person), prepareGarment(garmentPath)]);
 
-  let result;
+  let interaction;
   try {
-    const client = await getClient();
-    result = await withTimeout(
-      client.predict("/tryon", {
-        dict: { background: toBlob(personImage), layers: [], composite: null },
-        garm_img: toBlob(garmentImage),
-        garment_des: GARMENT_DESCRIPTIONS[category] ?? "a men's top",
-        is_checked: true, // tự khoanh vùng áo trên người
-        is_checked_crop: true, // tự cắt ảnh về 3:4 rồi ghép lại, nên ảnh ngang vẫn dùng được
-        denoise_steps: 30,
-        seed: 42,
+    interaction = await withTimeout(
+      getAi().interactions.create({
+        model: MODEL,
+        // Bản API chính thức (v1) cần gói ảnh + chữ trong một lượt "user_input". Ví dụ trong tài liệu đưa thẳng
+        // ảnh/chữ vào input là cú pháp của bản thử nghiệm v1beta → v1 báo lỗi 400.
+        input: [
+          {
+            type: "user_input",
+            content: [
+              // Ảnh người trước, ảnh áo sau — khớp với "first image" / "second image" trong câu lệnh
+              { type: "image", mime_type: "image/jpeg", data: personImage.toString("base64") },
+              { type: "image", mime_type: "image/jpeg", data: garmentImage.toString("base64") },
+              { type: "text", text: buildPrompt(category) },
+            ],
+          },
+        ],
+        // Không đặt aspect_ratio → ảnh ra cùng tỉ lệ ảnh gốc, nút so sánh "Ảnh AI / Ảnh gốc" khớp khung.
+        // "1K" phải viết HOA (viết thường bị từ chối). 1K là mức rẻ nhất.
+        response_format: { type: "image", mime_type: "image/jpeg", image_size: "1K" },
       }),
     );
   } catch (e) {
     throw toTryOnError(e);
   }
 
-  const output = (result.data as { url?: string }[])[0]?.url;
-  if (!output) throw new TryOnError("Máy chủ AI không trả về ảnh. Bạn thử lại nhé.", 502);
-
-  const response = await fetch(output);
-  if (!response.ok) throw new TryOnError("Không tải được ảnh kết quả. Bạn thử lại nhé.", 502);
-  // Nén PNG (~1MB) sang JPEG cho nhẹ
-  return sharp(Buffer.from(await response.arrayBuffer()))
-    .jpeg({ quality: 90 })
-    .toBuffer();
+  const data = interaction.output_image?.data;
+  if (!data) {
+    // Thường do bộ lọc an toàn của Google chặn; output_text (nếu có) ghi lý do
+    console.error("[try-on] Không có ảnh trả về:", interaction.output_text ?? "(không có lý do)");
+    throw new TryOnError("AI không tạo được ảnh từ tấm này. Bạn thử ảnh khác hoặc chọn áo khác nhé.", 422);
+  }
+  // Chuẩn hoá về JPEG (phòng khi AI trả PNG)
+  return sharp(Buffer.from(data, "base64")).jpeg({ quality: 90 }).toBuffer();
 }
 
 // Xoay đúng chiều theo EXIF, thu nhỏ, đổi sang JPEG — đồng thời xoá EXIF (vị trí GPS, đời máy…)
@@ -91,7 +116,7 @@ async function preparePerson(input: Buffer) {
   try {
     return await sharp(input)
       .rotate()
-      .resize({ width: 1536, height: 1536, fit: "inside", withoutEnlargement: true })
+      .resize({ width: 1024, height: 1024, fit: "inside", withoutEnlargement: true }) // đủ cho ảnh ra 1K, gửi nhanh hơn
       .jpeg({ quality: 90 })
       .toBuffer();
   } catch {
@@ -112,10 +137,6 @@ async function prepareGarment(garmentPath: string) {
     .toBuffer();
 }
 
-function toBlob(buffer: Buffer) {
-  return new Blob([new Uint8Array(buffer)], { type: "image/jpeg" });
-}
-
 function withTimeout<T>(promise: Promise<T>) {
   return new Promise<T>((resolve, reject) => {
     const timer = setTimeout(() => reject(new TryOnError("timeout", 504)), TIMEOUT_MS);
@@ -123,25 +144,30 @@ function withTimeout<T>(promise: Promise<T>) {
   });
 }
 
-// Lỗi từ Space có nhiều dạng (Error, object có message…) → đổi sang câu dễ hiểu
+// Lỗi từ Google có mã HTTP ở e.status → đổi sang câu dễ hiểu cho khách; chi tiết ghi ra terminal cho mình sửa
 function toTryOnError(e: unknown) {
-  if (e instanceof TryOnError && e.status === 504) {
-    return new TryOnError("Máy chủ AI đang quá tải nên phản hồi chậm. Bạn thử lại sau ít phút nhé.", 504);
+  if (e instanceof TryOnError) {
+    if (e.status === 504) return new TryOnError("Máy chủ AI phản hồi chậm. Bạn thử lại sau ít phút nhé.", 504);
+    return e;
   }
+  const status = (e as { status?: unknown })?.status;
   const message = String((e as { message?: unknown })?.message ?? e);
-  console.error("[try-on]", message);
-  if (/quota/i.test(message)) {
-    // Space báo dạng "... Try again in 23:46:07" → đổi sang "khoảng 23 giờ 46 phút"
-    const wait = message.match(/try again in (\d+):(\d+):\d+/i);
-    const when = wait ? `sau khoảng ${Number(wait[1]) ? `${Number(wait[1])} giờ ` : ""}${Number(wait[2])} phút` : "sau";
-    return new TryOnError(
-      `Đã hết lượt dùng GPU miễn phí. Bạn thử lại ${when}${process.env.HF_TOKEN ? "" : ", hoặc thêm HF_TOKEN để có hạn mức riêng"}.`,
-      429,
-    );
+  console.error("[try-on]", status ?? "", message);
+
+  switch (status) {
+    case 400:
+    case 401:
+    case 403:
+      // Khoá sai/bị xoá, hoặc tham số gửi đi không hợp lệ → lỗi phía cửa hàng
+      return new TryOnError("Phòng thử AI đang bảo trì. Bạn quay lại sau nhé.", 503);
+    case 402:
+      // Hết tiền nạp trước trên Google AI Studio
+      return new TryOnError("Phòng thử AI tạm hết lượt. Bạn quay lại sau nhé.", 503);
+    case 429:
+      return new TryOnError("Đang có nhiều lượt thử cùng lúc. Bạn đợi một lát rồi thử lại nhé.", 429);
   }
-  if (/queue is full|too many/i.test(message)) {
-    return new TryOnError("Đang có nhiều người dùng máy chủ AI. Bạn đợi một lát rồi thử lại nhé.", 503);
+  if (typeof status === "number" && status >= 500) {
+    return new TryOnError("Máy chủ AI đang bận. Bạn thử lại sau ít phút nhé.", 503);
   }
-  clientPromise = null; // có thể Space vừa khởi động lại → lần sau kết nối mới
   return new TryOnError("Không kết nối được máy chủ AI. Kiểm tra mạng rồi thử lại nhé.", 502);
 }

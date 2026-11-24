@@ -1,14 +1,14 @@
 # AURA Fashion — Website thời trang nam có phòng thử đồ bằng AI
 
 Đồ án: website bán áo, trong đó khách **chụp ảnh bằng webcam (hoặc tải ảnh lên), chọn áo, và AI tạo ảnh khách đang mặc chiếc áo đó**.
-AI là mô hình **IDM-VTON** chạy miễn phí trên Hugging Face Space (`yisol/IDM-VTON`).
+AI là **Gemini "Nano Banana 2.1"** của Google (`gemini-nano-banana-2.1`), trả phí theo lượt (~$0.037/ảnh).
 
 - Kế hoạch & lộ trình: [PLAN.md](PLAN.md)
 - Quy chuẩn giao diện / thương hiệu: [BRAND.md](BRAND.md)
 
 ## Chạy dự án trên máy
 
-Yêu cầu: **Node.js 20 trở lên** (kiểm tra bằng `node -v`).
+Yêu cầu: **Node.js 22 trở lên** (kiểm tra bằng `node -v`).
 
 ```bash
 npm install            # tải thư viện (chỉ cần chạy lần đầu)
@@ -24,16 +24,16 @@ npm run dev            # chạy website ở chế độ phát triển
 Mở **http://localhost:3000**. Phòng thử nằm ở **http://localhost:3000/try-on**.
 
 > Camera chỉ hoạt động trên `localhost` hoặc trang `https://`. Lần đầu bấm "Chụp bằng camera", trình duyệt sẽ hỏi quyền camera, bạn bấm **Cho phép**.
-> Phòng thử cần mạng internet: server gửi ảnh tới Hugging Face, mỗi lượt mất khoảng 20–60 giây.
+> Phòng thử cần mạng internet: server gửi ảnh tới Gemini API, mỗi lượt mất khoảng 10–30 giây.
 
-**Tuỳ chọn — token Hugging Face:** không có token vẫn chạy được, nhưng GPU miễn phí dùng chung nên hay hết lượt.
-Tạo token loại *Read* ở https://huggingface.co/settings/tokens, rồi:
+**Bắt buộc — khoá Gemini API:** tạo khoá ở https://aistudio.google.com/apikey, bấm *Set up billing* và nạp trước
+(tối thiểu ~150.000đ, **tắt auto-reload** để không bị trừ quá số đã nạp). Sau đó:
 
 ```bash
 cp .env.example .env.local   # tạo file cấu hình riêng (không đưa lên GitHub)
 ```
 
-Mở `.env.local`, dán token vào dòng `HF_TOKEN=`, sau đó tắt và chạy lại `npm run dev`.
+Mở `.env.local`, dán khoá vào dòng `GEMINI_API_KEY=` (không có dấu cách), sau đó tắt và chạy lại `npm run dev`.
 
 ## Các lệnh hay dùng
 
@@ -70,7 +70,7 @@ src/
   data/products.json     226 mẫu áo (do import-savani.ts tạo)
   features/try-on/       ★ toàn bộ logic thử đồ
     TryOnStudio.tsx      giao diện phòng thử: camera/tải ảnh → gửi lên server → hiện ảnh AI
-    virtual-try-on.ts    (server) chuẩn bị ảnh bằng sharp + gọi IDM-VTON qua @gradio/client
+    virtual-try-on.ts    (server) chuẩn bị ảnh bằng sharp + gọi Gemini qua @google/genai
   lib/                   database, định dạng tiền, thông tin thương hiệu
   stores/cart.ts         giỏ hàng (Zustand + localStorage)
 ```
@@ -82,12 +82,13 @@ src/
 3. **Server** (`virtual-try-on.ts`):
    - Tìm áo trong database (không tin đường dẫn ảnh do trình duyệt gửi).
    - Dùng `sharp`: xoay ảnh đúng chiều, thu nhỏ, **xoá EXIF** (vị trí GPS…); đổi hình áo SVG thành JPEG nền trắng 768×1024.
-   - Gọi Space `yisol/IDM-VTON` (endpoint `/tryon`) qua `@gradio/client`, kèm mô tả áo tiếng Anh theo danh mục.
-   - Tải ảnh kết quả về, nén JPEG rồi trả cho trình duyệt. Ảnh không được lưu lại trên server.
+   - Gọi Gemini (`ai.interactions.create`, mô hình `gemini-nano-banana-2.1`) với ảnh người + ảnh áo + câu lệnh tiếng Anh
+     ("chỉ thay áo, giữ nguyên mặt, tư thế, phông nền"), ảnh ra 1K cùng tỉ lệ ảnh gốc.
+   - Đổi ảnh kết quả sang JPEG rồi trả cho trình duyệt. Ảnh không được lưu lại trên server.
 4. Trình duyệt hiện ảnh AI, cho so sánh với ảnh gốc, tải về, và giữ tối đa 8 ảnh trong phiên.
 
-**Giới hạn:** GPU miễn phí dùng chung (ZeroGPU) → có hàng chờ và hạn mức mỗi ngày; giấy phép mô hình IDM-VTON là
-CC BY-NC-SA 4.0 (chỉ dùng phi thương mại — hợp với đồ án).
+**Giới hạn:** trả phí theo lượt (nạp trước, hết tiền thì key tự dừng); ảnh tạo ra có dấu ẩn SynthID của Google.
+Ở gói trả phí, Google không dùng ảnh gửi lên để huấn luyện AI. Ảnh chỉ thấy tới ngực (webcam chụp gần) vẫn dùng được.
 
 ## Ảnh áo dùng cho AI
 

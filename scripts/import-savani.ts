@@ -13,7 +13,7 @@ import { copyFile, mkdir, readFile, readdir, writeFile } from "node:fs/promises"
 import { existsSync } from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
-import type { CatalogProduct, CategorySlug, ColorFamily, Sleeve } from "../src/data/catalog";
+import type { CatalogProduct, CategorySlug, ColorFamily, Fit, Sleeve } from "../src/data/catalog";
 
 const SOURCE_DIR = "Cloth/savani-ao-nam";
 const PUBLIC_DIR = "public/products/savani";
@@ -88,6 +88,25 @@ function sleeveOf(p: SavaniProduct): Sleeve {
   if (/dài tay|tay dài/.test(text)) return "long";
   if (/ngắn tay|cộc tay|tay ngắn|polo|t-shirt/.test(text)) return "short";
   return "long"; // áo khoác, áo gió, áo nỉ, giữ nhiệt
+}
+
+// Tag "kieudang_Slim fit (Form vừa)" → bỏ phần trong ngoặc → "Slim fit" → mã form áo (FITS)
+const FIT_BY_NAME: Record<string, Fit> = {
+  "Body fit": "body",
+  "Slim fit": "slim",
+  "Smart fit": "smart",
+  "Regular fit": "regular",
+  Regular: "relaxed",
+  Casual: "loose",
+  Classic: "loose", // "Classic (Dáng rộng)"
+};
+
+function fitOf(kieuDang: string | undefined): Fit {
+  if (!kieuDang) return "regular"; // không có tag → coi như form suông vừa (dữ liệu 31/10: áo nào cũng có tag)
+  const name = kieuDang.split("(")[0].trim();
+  const fit = FIT_BY_NAME[name];
+  if (!fit) throw new Error(`Chưa có form áo cho "${kieuDang}" — thêm vào FIT_BY_NAME`);
+  return fit;
 }
 
 const tag = (p: SavaniProduct, prefix: string) =>
@@ -202,6 +221,7 @@ async function main() {
       compareAtPrice: compareAt > price ? compareAt : null,
       sizes: sizeOption?.values ?? ["M", "L", "XL"],
       sleeve: sleeveOf(p),
+      fit: fitOf(fit),
       isNew: p.tags.includes("promotag_hangmoive"),
       // Savani xếp sản phẩm nổi bật lên đầu danh mục → lấy vài mẫu đầu mỗi danh mục làm "bán chạy"
       featured: featuredCount[category]! <= FEATURED_PER_CATEGORY,

@@ -1,13 +1,18 @@
 "use client";
 
-import type { PoseLandmarker } from "@mediapipe/tasks-vision";
+import type { NormalizedLandmark, PoseLandmarker } from "@mediapipe/tasks-vision";
 import { Camera, Check, Download, ImageUp, Loader2, ShieldCheck, Sparkles, TriangleAlert, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import type { ColorFamily, Fit } from "@/data/taxonomy";
 import { formatPrice } from "@/lib/format";
 import { useCart } from "@/stores/cart";
-import { type RunningMode, createPoseLandmarker, framingIssue } from "./photo-check";
+import { type PhotoAnalyzer, createPhotoAnalyzer } from "@/features/stylist/analyze-photo";
+import { BODY_SHAPES, type BodyMeasurement, type Span } from "@/features/stylist/body-shape";
+import { SKIN_TONES, type SkinToneMeasurement } from "@/features/stylist/skin-tone";
+import { StylistPanel } from "@/features/stylist/StylistPanel";
+import { createPoseLandmarker, framingIssue } from "./photo-check";
 
 export type TryOnProduct = {
   id: number;
@@ -16,34 +21,41 @@ export type TryOnProduct = {
   category: string;
   price: number;
   sizes: string[];
+  fit: Fit; // form áo — dùng cho gợi ý theo dáng người
   colors: {
     key: string;
     name: string;
+    family: ColorFamily; // họ màu — dùng cho gợi ý theo tông da
     hex: string;
     image: string;
   }[];
 };
 
+type TryOnColor = TryOnProduct["colors"][number];
+
 type Photo = { blob: Blob; url: string };
 // key = ảnh gốc + áo + màu: bấm lại đúng tổ hợp đã tạo thì dùng lại ảnh cũ, không tốn thêm lượt AI
 type Result = { id: number; url: string; name: string; key: string };
-// Kết quả kiểm tra ảnh trước khi gửi AI. "skipped": không tải được mô hình kiểm tra, hoặc khách chọn "Vẫn thử"
+// Kết quả kiểm tra ảnh trước khi gửi AI. "skipped": không tải được mô hình kiểm tra.
+// "bad" (không thấy người) chỉ hiện lời nhắc, KHÔNG khoá nút "Mặc thử" — Gemini xử lý được hầu hết ảnh.
 type PhotoCheck = { status: "checking" } | { status: "ok" } | { status: "bad"; message: string } | { status: "skipped" };
 
 const MAX_PHOTO_BYTES = 10 * 1024 * 1024; // khớp giới hạn ở /api/try-on
 const MAX_RESULTS = 8;
-const COUNTDOWN_SECONDS = 5; // đủ thời gian lùi ra xa laptop
+const COUNTDOWN_SECONDS = 3; // đủ thời gian chỉnh tư thế, không cần lùi xa nữa
 
 export function TryOnStudio({
   products,
   categories,
   initialSlug,
   initialColor,
+  debug = false,
 }: {
   products: TryOnProduct[];
   categories: { slug: string; name: string }[];
   initialSlug?: string;
   initialColor?: string;
+  debug?: boolean; // ?debug=1: vẽ đường đo dáng lên ảnh (để chỉnh ngưỡng và chụp minh hoạ báo cáo)
 }) {
   const initialProduct = products.find((p) => p.slug === initialSlug) ?? products[0];
 
@@ -55,6 +67,13 @@ export function TryOnStudio({
   // Lời nhắc tư thế khi đang bật camera: undefined = chưa có kết quả, null = tư thế tốt
   const [liveIssue, setLiveIssue] = useState<string | null | undefined>(undefined);
   const [photoCheck, setPhotoCheck] = useState<PhotoCheck>({ status: "checking" });
+  // Số đo dáng người của ảnh hiện tại (null = chưa đo / không đo được) — dùng cho gợi ý áo
+  const [body, setBody] = useState<BodyMeasurement | null>(null);
+  // Tông da của ảnh hiện tại: undefined = đang đo, null = không đo được — dùng cho gợi ý màu áo
+  const [skin, setSkin] = useState<SkinToneMeasurement | null | undefined>(undefined);
+  // Tab ở cột phải: gợi ý theo dáng người / tự chọn áo. Mặc định mở tab gợi ý (khách chưa biết mặc gì);
+  // đi từ trang sản phẩm ("Thử áo này") thì mở tab chọn thiết kế. Có ảnh mới thì chuyển sang tab gợi ý
+  const [panel, setPanel] = useState<"suggest" | "browse">(initialSlug ? "browse" : "suggest");
   const [generating, setGenerating] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [error, setError] = useState<string | null>(null);
@@ -73,16 +92,17 @@ export function TryOnStudio({
 
   const product = products.find((p) => p.slug === productSlug) ?? products[0];
   const color = product.colors.find((c) => c.key === colorKey) ?? product.colors[0];
+  const current = { product, color };
   const shownResult = results.find((r) => r.id === shownResultId) ?? null;
-  const photoReady = photoCheck.status === "ok" || photoCheck.status === "skipped";
+  const photoReady = photoCheck.status !== "checking";
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const countdownRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const liveCheckRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const landmarkerRef = useRef<Promise<PoseLandmarker> | null>(null);
-  const landmarkerModeRef = useRef<RunningMode>("IMAGE");
+  const videoLandmarkerRef = useRef<Promise<PoseLandmarker> | null>(null);
+  const analyzerRef = useRef<PhotoAnalyzer | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   // Bản sao để hàm dọn dẹp khi rời trang đọc được giá trị mới nhất
   const photoRef = useRef<Photo | null>(null);
@@ -99,25 +119,21 @@ export function TryOnStudio({
       if (countdownRef.current) clearInterval(countdownRef.current);
       if (liveCheckRef.current) clearInterval(liveCheckRef.current);
       streamRef.current?.getTracks().forEach((t) => t.stop());
-      landmarkerRef.current?.then((l) => l.close()).catch(() => {});
+      videoLandmarkerRef.current?.then((l) => l.close()).catch(() => {});
+      analyzerRef.current?.close();
       abortRef.current?.abort();
       if (photoRef.current) URL.revokeObjectURL(photoRef.current.url);
       resultsRef.current.forEach((r) => URL.revokeObjectURL(r.url));
     };
   }, []);
 
-  // Mô hình nhận diện dáng người: tạo một lần, dùng chung cho camera (VIDEO) và ảnh (IMAGE)
-  async function getLandmarker(runningMode: RunningMode) {
-    landmarkerRef.current ??= createPoseLandmarker("IMAGE").catch((e) => {
-      landmarkerRef.current = null;
+  // Mô hình nhận diện dáng người cho camera trực tiếp: tạo một lần khi bật camera.
+  // Ảnh chụp/tải lên thì dùng bộ phân tích ảnh (createPhotoAnalyzer) — mô hình riêng, có xử lý khi MediaPipe sập.
+  function getVideoLandmarker() {
+    return (videoLandmarkerRef.current ??= createPoseLandmarker("VIDEO").catch((e) => {
+      videoLandmarkerRef.current = null;
       throw e;
-    });
-    const instance = await landmarkerRef.current;
-    if (landmarkerModeRef.current !== runningMode) {
-      await instance.setOptions({ runningMode });
-      landmarkerModeRef.current = runningMode;
-    }
-    return instance;
+    }));
   }
 
   // ===== Ảnh của bạn: camera hoặc tải lên =====
@@ -129,22 +145,39 @@ export function TryOnStudio({
     setShownResultId(null);
     setError(null);
     setPhotoCheck({ status: "checking" });
+    setBody(null);
+    setSkin(undefined);
+    setPanel("suggest");
     checkPhoto(next.url);
   }
 
+  // Kiểm tra khung hình trước (nhanh); xong mới đo dáng + tông da cho tab gợi ý (chậm hơn, không chặn nút "Mặc thử")
   async function checkPhoto(url: string) {
+    analyzerRef.current ??= createPhotoAnalyzer();
+    const analyzer = analyzerRef.current;
+    let img: HTMLImageElement;
+    let pose: NormalizedLandmark[] | undefined;
     try {
-      const img = new window.Image();
+      img = new window.Image();
       img.src = url;
       await img.decode();
-      const landmarker = await getLandmarker("IMAGE");
-      const message = framingIssue(landmarker.detect(img).landmarks[0]);
+      pose = await analyzer.detectPose(img);
       if (photoRef.current?.url !== url) return; // khách đã đổi sang ảnh khác
+      const message = framingIssue(pose);
       setPhotoCheck(message ? { status: "bad", message } : { status: "ok" });
-    } catch {
+    } catch (e) {
+      console.warn("[photo-check]", e);
       // Không tải được mô hình kiểm tra (mất mạng…) → không chặn, vẫn cho thử
-      if (photoRef.current?.url === url) setPhotoCheck({ status: "skipped" });
+      if (photoRef.current?.url === url) {
+        setPhotoCheck({ status: "skipped" });
+        setSkin(null);
+      }
+      return;
     }
+    const style = pose ? await analyzer.detectStyle(img, pose) : { body: null, skin: null };
+    if (photoRef.current?.url !== url) return;
+    setBody(style.body);
+    setSkin(style.skin);
   }
 
   function stopCamera() {
@@ -182,9 +215,9 @@ export function TryOnStudio({
     }
   }
 
-  // Kiểm tra tư thế ~3 lần/giây để nhắc khách lùi ra xa cho tới khi thấy rõ vai và hông
+  // Kiểm tra ~3 lần/giây xem camera đã thấy người chưa (chấm xanh = sẵn sàng chụp)
   function startLiveCheck(stream: MediaStream) {
-    getLandmarker("VIDEO").then(
+    getVideoLandmarker().then(
       (landmarker) => {
         if (streamRef.current !== stream) return; // camera đã tắt trong lúc tải mô hình
         liveCheckRef.current = setInterval(() => {
@@ -197,7 +230,7 @@ export function TryOnStudio({
     );
   }
 
-  // Đếm ngược để kịp lùi ra xa laptop cho camera thấy từ đầu đến hông
+  // Đếm ngược để kịp chỉnh tư thế, bỏ tay khỏi bàn phím
   function startCountdown() {
     let left = COUNTDOWN_SECONDS;
     setCountdown(left);
@@ -247,12 +280,15 @@ export function TryOnStudio({
     abortRef.current?.abort();
     if (photo) URL.revokeObjectURL(photo.url);
     setPhoto(null);
+    setBody(null);
     setShownResultId(null);
     setError(null);
   }
 
   // ===== Gửi ảnh lên server để AI tạo ảnh mặc thử =====
-  async function generate() {
+  // Mặc định dùng áo + màu đang chọn. Nút "Mặc thử" ở tab gợi ý truyền thẳng áo + màu vào, vì
+  // setProductSlug/setColorKey chỉ có hiệu lực ở lần vẽ sau — đọc biến hiện tại sẽ ra áo cũ.
+  async function generate({ product, color }: { product: TryOnProduct; color: TryOnColor } = current) {
     if (!photo || !photoReady || generating) return;
     const key = `${photo.url}|${product.slug}|${color.key}`;
     const existing = results.find((r) => r.key === key);
@@ -317,6 +353,16 @@ export function TryOnStudio({
     if (size && !next.sizes.includes(size)) setSize(null);
   }
 
+  // Chọn áo + màu từ tab gợi ý; trả về để "Mặc thử" dùng ngay (state chỉ cập nhật ở lần vẽ sau)
+  function selectSuggestion(slug: string, key: string) {
+    const next = products.find((p) => p.slug === slug)!;
+    setProductSlug(slug);
+    setColorKey(key);
+    setPickerCategory(next.category);
+    if (size && !next.sizes.includes(size)) setSize(null);
+    return { product: next, color: next.colors.find((c) => c.key === key)! };
+  }
+
   function handleAddToCart() {
     if (!size) {
       setSizeError(true);
@@ -346,7 +392,7 @@ export function TryOnStudio({
         {/* Khung 3:4 giữa màn hình = đúng phần ảnh sẽ được chụp */}
         <div className={cameraOn ? "relative" : "hidden"}>
           <video ref={videoRef} className="aspect-[3/4] h-[min(80vh,720px)] max-w-full -scale-x-100 object-cover" playsInline muted />
-          {/* Dáng người mẫu: đầu ở trên, hông chạm mép dưới. Chuyển xanh khi tư thế đạt */}
+          {/* Dáng người gợi ý (không bắt buộc khớp). Chuyển xanh khi camera đã thấy người */}
           <svg
             viewBox="0 0 300 400"
             preserveAspectRatio="none"
@@ -361,8 +407,6 @@ export function TryOnStudio({
               strokeWidth="1.5"
               strokeDasharray="6 5"
             />
-            <path d="M40 360 H260" stroke="currentColor" strokeWidth="1" strokeDasharray="2 6" />
-            <text x="262" y="356" fill="currentColor" fontSize="11" textAnchor="end">hông</text>
           </svg>
         </div>
 
@@ -374,12 +418,13 @@ export function TryOnStudio({
               alt={shownResult && !showOriginal ? `Ảnh AI: ${shownResult.name}` : "Ảnh của bạn"}
               className="max-h-[min(80vh,720px)] max-w-full object-contain"
             />
+            {debug && !(shownResult && !showOriginal) && photoCheck.status !== "checking" && <PhotoDebug body={body} skin={skin} />}
             {generating && (
               <div className="absolute inset-0 grid place-items-center bg-black/65 px-6 text-center backdrop-blur-[2px]">
                 <div>
                   <Loader2 className="mx-auto animate-spin text-promo" size={36} strokeWidth={1.4} />
                   <p className="mt-5 font-bold">AI đang mặc áo cho bạn… {elapsed}s</p>
-                  <p className="mt-2 text-xs text-white/60">Thường mất 20–60 giây. Lúc đông người có thể lâu hơn.</p>
+                  <p className="mt-2 text-xs text-white/60">Thường mất 10–30 giây.</p>
                   <button onClick={cancelGenerate} className="mt-5 text-xs text-white/70 underline hover:text-white">
                     Huỷ
                   </button>
@@ -412,13 +457,13 @@ export function TryOnStudio({
                   </button>
                 </div>
                 <ul className="mt-8 space-y-1.5 text-left text-xs text-white/50">
-                  <li>• Đứng cách laptop khoảng 1,5 m, nhìn thẳng — ảnh phải thấy rõ từ đầu đến hông.</li>
-                  <li>• Tay buông xuôi, không che thân áo; đủ sáng, nền càng đơn giản càng tốt.</li>
-                  <li>• Mặc áo ôm vừa người sẽ cho kết quả đẹp hơn áo khoác dày.</li>
+                  <li>• Ngồi trước laptop chụp bình thường là được — không cần đứng xa hay tạo dáng.</li>
+                  <li>• Thấy được vai và ngực thì áo lên ảnh rõ hơn.</li>
+                  <li>• Đủ sáng, đừng ngồi quay lưng về phía cửa sổ (ngược sáng).</li>
                 </ul>
                 <p className="mt-6 flex items-start gap-3 text-left text-xs text-white/50">
                   <ShieldCheck className="mt-0.5 shrink-0 text-promo" size={16} strokeWidth={1.4} />
-                  Khi bấm “Mặc thử”, ảnh của bạn được gửi tới máy chủ AI trên Hugging Face để tạo ảnh. Cửa hàng không lưu ảnh của bạn.
+                  Khi bấm “Mặc thử”, ảnh của bạn được gửi tới AI Gemini của Google để tạo ảnh (không dùng để huấn luyện AI). Cửa hàng không lưu ảnh của bạn.
                 </p>
               </>
             )}
@@ -443,8 +488,8 @@ export function TryOnStudio({
             <span className="truncate">
               {cameraOn
                 ? liveIssue === undefined
-                  ? "Lùi ra xa cho thấy từ đầu đến hông"
-                  : (liveIssue ?? "Tư thế tốt — bấm nút để chụp")
+                  ? "Nhìn vào camera"
+                  : (liveIssue ?? "Đã thấy bạn — bấm nút để chụp")
                 : shownResult && !showOriginal
                   ? `Ảnh AI · ${shownResult.name}`
                   : "Ảnh của bạn"}
@@ -513,7 +558,7 @@ export function TryOnStudio({
                 </a>
               </>
             )}
-            <button onClick={generate} disabled={!photoReady} className="btn btn-accent shadow-lg">
+            <button onClick={() => generate()} disabled={!photoReady} className="btn btn-accent shadow-lg">
               {photoCheck.status === "checking" ? (
                 <>
                   <Loader2 size={16} className="animate-spin" /> Đang kiểm tra ảnh…
@@ -527,13 +572,14 @@ export function TryOnStudio({
           </div>
         )}
 
-        {!cameraOn && photo && photoCheck.status === "bad" && !shownResult && (
+        {/* Đang có báo lỗi (vd: không bật được camera) thì ẩn khung này để hai thông báo không chồng nhau */}
+        {!cameraOn && photo && photoCheck.status === "bad" && !shownResult && !error && (
           <div className="absolute inset-x-5 top-16 mx-auto max-w-lg border border-promo/70 bg-black/85 px-4 py-3 text-sm backdrop-blur" role="alert">
             <p className="flex items-start gap-2 font-bold">
               <TriangleAlert className="mt-0.5 shrink-0 text-promo" size={16} /> {photoCheck.message}
             </p>
             <p className="mt-1 text-xs text-white/70">
-              AI cần thấy từ đầu đến hông mới mặc áo đúng màu, đúng dáng. Ảnh chỉ thấy mặt sẽ cho kết quả sai.
+              Bạn vẫn có thể bấm “Mặc thử”, nhưng ảnh không có người thì AI khó tạo đúng — mỗi lượt đều tính phí.
             </p>
             <div className="mt-3 flex gap-4 text-xs">
               <button onClick={startCamera} className="font-bold text-promo underline">
@@ -543,7 +589,7 @@ export function TryOnStudio({
                 Chọn ảnh khác
               </button>
               <button onClick={() => setPhotoCheck({ status: "skipped" })} className="text-white/50 underline">
-                Vẫn thử
+                Ẩn nhắc nhở
               </button>
             </div>
           </div>
@@ -561,35 +607,73 @@ export function TryOnStudio({
 
       {/* ================= Bảng điều khiển ================= */}
       <aside className="overflow-y-auto border-l border-line bg-white p-6">
-        <p className="font-bold uppercase">Chọn thiết kế</p>
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {categories.map((c) => (
+        <div className="flex border-b border-line" role="tablist">
+          {(
+            [
+              ["suggest", "Gợi ý cho bạn"],
+              ["browse", "Chọn thiết kế"],
+            ] as const
+          ).map(([key, label]) => (
             <button
-              key={c.slug}
-              onClick={() => setPickerCategory(c.slug)}
-              className={`rounded-full border px-3 py-1 text-xs ${c.slug === pickerCategory ? "border-ink bg-ink text-white" : "border-line hover:border-ink"}`}
-              aria-pressed={c.slug === pickerCategory}
+              key={key}
+              role="tab"
+              aria-selected={panel === key}
+              onClick={() => setPanel(key)}
+              className={`-mb-px flex-1 border-b-2 pb-3 text-sm font-bold uppercase ${panel === key ? "border-accent text-ink" : "border-transparent text-subtle hover:text-ink"}`}
             >
-              {c.name}
+              {label}
             </button>
           ))}
         </div>
-        <div className="mt-4 grid max-h-[300px] grid-cols-4 gap-2 overflow-y-auto p-1">
-          {products.filter((p) => p.category === pickerCategory).map((p) => {
-            const thumb = p.colors[0];
-            return (
+
+        {/* Giữ cả 2 tab trong trang (chỉ ẩn) để không mất chiều cao/cân nặng đã nhập khi chuyển tab */}
+        <div role="tabpanel" className={panel === "suggest" ? "mt-5" : "hidden"}>
+          <StylistPanel
+            products={products}
+            photoUrl={photo?.url ?? null}
+            analyzing={!!photo && (photoCheck.status === "checking" || skin === undefined)}
+            body={body}
+            skin={skin}
+            selectedSlug={product.slug}
+            canTryOn={!!photo && photoReady && !generating}
+            onSelect={selectSuggestion}
+            onTryOn={(slug, key) => {
+              const suggestion = selectSuggestion(slug, key);
+              generate(suggestion);
+            }}
+          />
+        </div>
+
+        <div role="tabpanel" className={panel === "browse" ? "" : "hidden"}>
+          <div className="mt-5 flex flex-wrap gap-1.5">
+            {categories.map((c) => (
               <button
-                key={p.slug}
-                onClick={() => selectProduct(p.slug)}
-                className={`relative aspect-[37/48] overflow-hidden bg-surface transition ${p.slug === product.slug ? "ring-2 ring-accent ring-offset-2 ring-offset-white" : "opacity-55 hover:opacity-100"}`}
-                title={p.name}
-                aria-label={p.name}
-                aria-pressed={p.slug === product.slug}
+                key={c.slug}
+                onClick={() => setPickerCategory(c.slug)}
+                className={`rounded-full border px-3 py-1 text-xs ${c.slug === pickerCategory ? "border-ink bg-ink text-white" : "border-line hover:border-ink"}`}
+                aria-pressed={c.slug === pickerCategory}
               >
-                <Image src={thumb.image} alt="" fill unoptimized className="object-cover" />
+                {c.name}
               </button>
-            );
-          })}
+            ))}
+          </div>
+          <div className="mt-4 grid max-h-[300px] grid-cols-4 gap-2 overflow-y-auto p-1">
+            {products.filter((p) => p.category === pickerCategory).map((p) => {
+              const thumb = p.colors[0];
+              return (
+                <button
+                  key={p.slug}
+                  onClick={() => selectProduct(p.slug)}
+                  className={`relative aspect-[37/48] overflow-hidden bg-surface transition ${p.slug === product.slug ? "ring-2 ring-accent ring-offset-2 ring-offset-white" : "opacity-55 hover:opacity-100"}`}
+                  title={p.name}
+                  aria-label={p.name}
+                  aria-pressed={p.slug === product.slug}
+                >
+                  <Image src={thumb.image} alt="" fill unoptimized className="object-cover" />
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         <div className="mt-8 border-t border-line pt-8">
@@ -615,13 +699,13 @@ export function TryOnStudio({
             ))}
           </div>
 
-          <button onClick={generate} disabled={!photo || !photoReady || generating} className="btn btn-accent mt-6 w-full">
+          <button onClick={() => generate()} disabled={!photo || !photoReady || generating} className="btn btn-accent mt-6 w-full">
             {generating ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} strokeWidth={1.6} />}
             {generating ? "Đang tạo ảnh…" : tryOnLabel}
           </button>
           {!photo && <p className="mt-2 text-xs text-muted">Chụp hoặc tải ảnh của bạn lên trước nhé.</p>}
           {photo && photoCheck.status === "bad" && (
-            <p className="mt-2 text-xs text-sale">Ảnh chưa thấy rõ từ đầu đến hông — xem hướng dẫn trên ảnh.</p>
+            <p className="mt-2 text-xs text-sale">Chưa thấy người trong ảnh — xem nhắc nhở trên ảnh.</p>
           )}
 
           <div className="mt-6 flex items-center justify-between text-sm text-muted">
@@ -679,6 +763,59 @@ export function TryOnStudio({
           </div>
         )}
       </aside>
+    </div>
+  );
+}
+
+// Lớp debug (?debug=1): vẽ 2 đường đo dáng (vai: xanh lá, eo: vàng) + tỉ lệ vai/eo,
+// và 2 vùng má dùng để đo tông da + màu da đo được + góc ITA° lên ảnh gốc
+function PhotoDebug({ body, skin }: { body: BodyMeasurement | null; skin: SkinToneMeasurement | null | undefined }) {
+  const line = (s: Span, color: string) => (
+    <div
+      className="absolute h-0.5"
+      style={{ top: `${s.y * 100}%`, left: `${s.left * 100}%`, width: `${(s.right - s.left) * 100}%`, background: color }}
+    />
+  );
+  // Nhãn tông da đặt dưới cằm (dưới 2 vùng má) để không che mặt; chưa đo xong thì để góc trên
+  const below = skin && {
+    left: `${Math.min(...skin.patches.map((p) => p.x - p.r)) * 100}%`,
+    top: `${Math.max(...skin.patches.map((p) => p.y)) * 100}%`,
+  };
+  return (
+    <div className="pointer-events-none absolute inset-0 font-mono text-[11px]">
+      <div className={`absolute max-w-64 space-y-1 ${below ? "mt-10" : "top-2 left-2"}`} style={below ?? undefined}>
+        {!body && skin !== undefined && <p className="bg-black/70 px-2 py-1">Không đo được dáng người</p>}
+        <p className="flex items-center gap-2 bg-black/70 px-2 py-1">
+          {skin === undefined ? (
+            "Đang đo tông da…"
+          ) : skin === null ? (
+            "Không đo được tông da"
+          ) : (
+            <>
+              <span className="size-3 shrink-0 border border-white" style={{ background: skin.hex }} />
+              ITA {Math.round(skin.ita)}° → {skin.tone ? SKIN_TONES[skin.tone].name : "chưa xác định (ánh sáng xấu)"}
+            </>
+          )}
+        </p>
+        {skin?.issue && <p className="bg-black/70 px-2 py-1 text-promo">{skin.issue}</p>}
+      </div>
+      {skin?.patches.map((p, i) => (
+        <span
+          key={i}
+          className="absolute aspect-square -translate-1/2 rounded-full border border-[#38bdf8]"
+          style={{ left: `${p.x * 100}%`, top: `${p.y * 100}%`, width: `${p.r * 200}%` }} // r tính theo bề rộng ảnh
+        />
+      ))}
+      {body && (
+        <>
+          {line(body.shoulder, "#4ade80")}
+          {line(body.waist, "#facc15")}
+          <div className="absolute mt-2 bg-black/70 px-2 py-1" style={{ top: `${body.waist.y * 100}%`, left: `${body.waist.left * 100}%` }}>
+            vai/eo = {body.ratio.toFixed(2)} → {BODY_SHAPES[body.shape].name}
+            {body.issue && <p className="text-promo">{body.issue}</p>}
+          </div>
+        </>
+      )}
     </div>
   );
 }

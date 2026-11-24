@@ -30,6 +30,7 @@ async function main() {
         isNew: p.isNew,
         featured: p.featured,
         sleeve: p.sleeve,
+        fit: p.fit,
         source: p.source,
         createdAt: new Date(p.createdAt),
         categoryId: categoryIds[p.category],
