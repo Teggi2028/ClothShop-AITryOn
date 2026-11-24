@@ -7,6 +7,7 @@ import { useState } from "react";
 import { PromoBox } from "@/components/VoucherList";
 import { BRAND } from "@/lib/brand";
 import { discountPercent, formatPrice } from "@/lib/format";
+import type { Voucher } from "@/lib/vouchers";
 import { MAX_QUANTITY, useCart } from "@/stores/cart";
 
 export type PurchaseProduct = {
@@ -25,7 +26,7 @@ export type PurchaseProduct = {
   source: string | null;
 };
 
-export function ProductPurchase({ product }: { product: PurchaseProduct }) {
+export function ProductPurchase({ product, vouchers }: { product: PurchaseProduct; vouchers: Voucher[] }) {
   const [colorKey, setColorKey] = useState(product.colors[0].key);
   const [size, setSize] = useState<string | null>(null);
   const [quantity, setQuantity] = useState(1);
@@ -97,7 +98,7 @@ export function ProductPurchase({ product }: { product: PurchaseProduct }) {
         {off > 0 && <p className="text-[13px] text-muted">(Tiết kiệm: <span className="text-sale">{formatPrice(product.compareAtPrice! - product.price)}</span>)</p>}
         {product.isNew && <span className="badge-new mt-3">🔥 Hàng mới về</span>}
 
-        <PromoBox />
+        <PromoBox vouchers={vouchers} />
 
         <div className="mt-6">
           <p className="text-sm font-bold">

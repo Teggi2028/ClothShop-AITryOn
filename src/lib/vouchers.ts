@@ -1,23 +1,18 @@
-// Mã giảm giá. Dùng chung cho cả giao diện (hiển thị, kiểm tra nhanh) lẫn server (tính tiền thật).
+// Mã giảm giá — phần dùng chung cho trình duyệt lẫn server (không đọc database ở đây).
+// Danh sách mã nằm trong bảng Voucher; đọc ở src/lib/voucher-data.ts (server), sửa ở /admin/vouchers.
 import { formatPrice } from "./format";
 
 export type Voucher = { code: string; amount: number; minOrder: number };
 
-export const VOUCHERS: Voucher[] = [
-  { code: "AURA30K", amount: 30_000, minOrder: 599_000 },
-  { code: "AURA50K", amount: 50_000, minOrder: 799_000 },
-  { code: "AURA100K", amount: 100_000, minOrder: 1_290_000 },
-  { code: "AURA200K", amount: 200_000, minOrder: 2_000_000 },
-];
+/** " aura30k " → "AURA30K" — khách gõ kiểu nào cũng khớp */
+export const normalizeVoucherCode = (raw: string) => raw.trim().toUpperCase();
 
-export type VoucherResult = { ok: true; voucher: Voucher } | { ok: false; message: string };
+/** Mã hợp lệ: 3–20 ký tự, chỉ chữ in hoa không dấu và số */
+export const VOUCHER_CODE_PATTERN = /^[A-Z0-9]{3,20}$/;
 
-export function checkVoucher(rawCode: string, subtotal: number): VoucherResult {
-  const code = rawCode.trim().toUpperCase();
-  const voucher = VOUCHERS.find((v) => v.code === code);
-  if (!voucher) return { ok: false, message: "Mã giảm giá không tồn tại" };
-  if (subtotal < voucher.minOrder) {
-    return { ok: false, message: `Mã ${code} áp dụng cho đơn từ ${formatPrice(voucher.minOrder)}` };
-  }
-  return { ok: true, voucher };
+export const VOUCHER_NOT_FOUND = "Mã giảm giá không tồn tại hoặc đã hết hạn";
+
+/** Đơn chưa đủ điều kiện → câu báo lỗi; đủ → null */
+export function voucherMinOrderError(voucher: Voucher, subtotal: number) {
+  return subtotal < voucher.minOrder ? `Mã ${voucher.code} áp dụng cho đơn từ ${formatPrice(voucher.minOrder)}` : null;
 }

@@ -1,5 +1,7 @@
 import { Camera, Search } from "lucide-react";
 import Link from "next/link";
+import { formatPrice } from "@/lib/format";
+import { getSiteVouchers } from "@/lib/voucher-data";
 import { CartLink } from "./CartLink";
 import { Logo } from "./Logo";
 
@@ -13,11 +15,14 @@ const NAV = [
   { href: "/shop?category=ao-khoac", label: "Áo khoác" },
 ];
 
-export function Header() {
+export async function Header() {
+  // Mã giảm ít nhất đang hiện trên web (danh sách đã xếp theo số tiền tăng dần); admin tắt hết thì bỏ đoạn này
+  const [voucher] = await getSiteVouchers();
   return (
     <header className="sticky top-0 z-40 bg-white shadow-[0_1px_0_var(--color-line)]">
       <div className="bg-topbar px-4 py-2 text-center text-[13px] font-semibold text-white uppercase">
-        Miễn phí giao hàng cho đơn từ 500K · Nhập mã AURA30K giảm 30K · Thử đồ bằng AI ngay trên web
+        Miễn phí giao hàng cho đơn từ 500K
+        {voucher && ` · Nhập mã ${voucher.code} giảm ${formatPrice(voucher.amount)}`} · Thử đồ bằng AI ngay trên web
       </div>
       <div className="container-shop flex h-[68px] items-center gap-8">
         <Logo className="shrink-0" />

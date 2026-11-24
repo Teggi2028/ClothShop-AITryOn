@@ -32,6 +32,11 @@ export const COLOR_FAMILIES = {
 export type ColorFamily = keyof typeof COLOR_FAMILIES;
 export type Sleeve = "long" | "short" | "none";
 
+export const SLEEVES: Record<Sleeve, string> = { long: "Dài tay", short: "Ngắn tay", none: "Sát nách" };
+
+// Các cỡ đang dùng (áo chữ: S–3XL; sơ mi: cỡ cổ 38–44). Dữ liệu Savani có cả "XXL" lẫn "2XL" nên giữ cả hai.
+export const SIZE_OPTIONS = ["S", "M", "L", "XL", "XXL", "2XL", "XXXL", "3XL", "38", "39", "40", "41", "42", "43", "44"] as const;
+
 // Form áo (kiểu dáng) — xếp từ ôm nhất đến rộng nhất. Lấy từ tag "kieudang_" của Savani.
 // Dùng để gợi ý áo theo dáng người (PLAN.md mục 12).
 export const FITS = {

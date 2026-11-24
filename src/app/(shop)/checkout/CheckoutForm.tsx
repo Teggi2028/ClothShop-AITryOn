@@ -7,9 +7,9 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { OrderSummary } from "@/components/OrderSummary";
 import { formatPrice } from "@/lib/format";
-import { checkVoucher } from "@/lib/vouchers";
+import { type Voucher, voucherMinOrderError } from "@/lib/vouchers";
 import { cartSubtotal, useCart, useHydrated } from "@/stores/cart";
-import { type CheckoutField, type CheckoutResult, placeOrder } from "./actions";
+import { type CheckoutField, type CheckoutResult, lookupVoucher, placeOrder } from "./actions";
 
 const FIELDS: { name: Exclude<CheckoutField, "voucherCode">; label: string; type?: string; autoComplete?: string; textarea?: boolean; optional?: boolean }[] = [
   { name: "customerName", label: "Họ và tên", autoComplete: "name" },
@@ -26,7 +26,9 @@ export function CheckoutForm() {
   const [pending, startTransition] = useTransition();
   const [result, setResult] = useState<Extract<CheckoutResult, { ok: false }> | null>(null);
   const [voucherInput, setVoucherInput] = useState("");
-  const [appliedCode, setAppliedCode] = useState<string | null>(null);
+  const [applied, setApplied] = useState<Voucher | null>(null); // mã server đã xác nhận đang dùng được
+  const [lookupError, setLookupError] = useState<string | null>(null);
+  const [checkingVoucher, startVoucherCheck] = useTransition();
 
   if (!hydrated) return <p className="py-24 text-center text-sm text-muted">Đang tải…</p>;
 
@@ -42,10 +44,23 @@ export function CheckoutForm() {
   }
 
   const subtotal = cartSubtotal(items);
-  // Kiểm tra lại mã mỗi lần vẽ: nếu khách giảm số lượng làm đơn không đủ điều kiện thì mã tự mất hiệu lực
-  const voucher = appliedCode ? checkVoucher(appliedCode, subtotal) : null;
-  const discount = voucher?.ok ? voucher.voucher.amount : 0;
-  const voucherError = voucher && !voucher.ok ? voucher.message : result?.fieldErrors?.voucherCode?.[0];
+  // Kiểm tra "đơn từ …" mỗi lần vẽ: nếu giỏ hàng (vd ở tab khác) giảm xuống dưới mức tối thiểu thì mã tự mất hiệu lực
+  const minOrderError = applied ? voucherMinOrderError(applied, subtotal) : null;
+  const voucher = applied && !minOrderError ? applied : null;
+  const discount = voucher ? Math.min(voucher.amount, subtotal) : 0;
+  const voucherError = lookupError ?? minOrderError ?? result?.fieldErrors?.voucherCode?.[0];
+
+  function applyVoucher() {
+    const code = voucherInput.trim();
+    setResult(null);
+    setLookupError(null);
+    if (!code) return setApplied(null);
+    startVoucherCheck(async () => {
+      const res = await lookupVoucher(code);
+      setApplied(res.ok ? res.voucher : null);
+      setLookupError(res.ok ? null : res.message);
+    });
+  }
 
   // Dùng onSubmit thay cho <form action>: React tự xoá trắng form sau action,
   // khiến khách mất dữ liệu đã nhập khi có lỗi.
@@ -59,13 +74,14 @@ export function CheckoutForm() {
         email: String(formData.get("email") ?? ""),
         address: String(formData.get("address") ?? ""),
         note: String(formData.get("note") ?? ""),
-        voucherCode: voucher?.ok ? voucher.voucher.code : "",
+        voucherCode: voucher?.code ?? "",
         items: items.map((i) => ({ productId: i.productId, colorKey: i.colorKey, size: i.size, quantity: i.quantity })),
       });
       if (res.ok) {
         router.push(`/order/${res.code}`);
         clear();
       } else {
+        if (res.fieldErrors?.voucherCode) setApplied(null); // vd: admin vừa tắt mã → bỏ giảm giá khỏi tổng tiền
         setResult(res);
       }
     });
@@ -125,19 +141,26 @@ export function CheckoutForm() {
             <input
               value={voucherInput}
               onChange={(e) => setVoucherInput(e.target.value.toUpperCase())}
-              placeholder="Nhập mã, vd: AURA30K"
+              // Enter trong ô mã = bấm "Áp dụng" (mặc định Enter sẽ gửi luôn cả đơn hàng)
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  applyVoucher();
+                }
+              }}
+              placeholder="Nhập mã giảm giá"
               className="input h-10 flex-1 uppercase"
               aria-label="Mã giảm giá"
             />
-            <button type="button" onClick={() => setAppliedCode(voucherInput.trim() || null)} className="btn btn-outline h-10 px-4">
-              Áp dụng
+            <button type="button" onClick={applyVoucher} disabled={checkingVoucher} className="btn btn-outline h-10 px-4">
+              {checkingVoucher ? <Loader2 size={16} className="animate-spin" /> : "Áp dụng"}
             </button>
           </div>
           {voucherError && <p className="mt-2 text-[13px] text-sale">{voucherError}</p>}
-          {voucher?.ok && (
+          {voucher && (
             <p className="mt-2 flex items-center justify-between text-[13px] text-success">
-              Đã áp dụng mã {voucher.voucher.code}
-              <button type="button" onClick={() => setAppliedCode(null)} className="text-muted underline">
+              Đã áp dụng mã {voucher.code}
+              <button type="button" onClick={() => setApplied(null)} className="text-muted underline">
                 Bỏ mã
               </button>
             </p>

@@ -34,6 +34,7 @@ model Product {
   sleeve         String // long | short | none
   fit            String         @default("regular") // form áo: body | slim | smart | regular | relaxed | loose (xem FITS)
   source         String? // trang sản phẩm gốc (ghi nguồn ảnh/dữ liệu)
+  active         Boolean        @default(true) // false = admin ẩn: không hiện ở cửa hàng, phòng thử, AI gợi ý, không đặt được
   categoryId     Int
   category       Category       @relation(fields: [categoryId], references: [id])
   colors         ProductColor[]
@@ -83,4 +84,39 @@ model OrderItem {
   size        String
   unitPrice   Int
   quantity    Int
+}
+
+// ----- Trang quản trị (PLAN.md Giai đoạn 7) -----
+
+// Tài khoản admin. Tạo bằng `npm run admin:create` — không có tài khoản/mật khẩu mặc định.
+model AdminUser {
+  id           Int            @id @default(autoincrement())
+  email        String         @unique
+  name         String
+  passwordHash String // "scrypt$<salt>$<hash>" — không bao giờ lưu mật khẩu gốc (src/lib/admin/password.ts)
+  sessions     AdminSession[]
+  createdAt    DateTime       @default(now())
+}
+
+// Phiên đăng nhập. Cookie chỉ chứa chuỗi ngẫu nhiên; DB lưu bản BĂM của chuỗi đó (lộ DB cũng không giả được cookie).
+// Đăng xuất = xoá dòng → phiên mất hiệu lực ngay.
+model AdminSession {
+  id        Int       @id @default(autoincrement())
+  tokenHash String    @unique
+  adminId   Int
+  admin     AdminUser @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime  @default(now())
+}
+
+// Mã giảm giá (trang admin /admin/vouchers). Giảm một số tiền cố định cho đơn từ minOrder trở lên.
+// Đơn hàng lưu lại mã + số tiền đã giảm (Order.voucherCode, Order.discount) → sửa/tắt mã không đổi đơn cũ.
+model Voucher {
+  id         Int      @id @default(autoincrement())
+  code       String   @unique // IN HOA, vd: AURA30K — không đổi được sau khi tạo (đơn cũ tham chiếu theo mã)
+  amount     Int // số tiền giảm (đồng)
+  minOrder   Int      @default(0) // tạm tính tối thiểu để dùng mã
+  active     Boolean  @default(true) // false = tắt: khách nhập sẽ báo không dùng được
+  showOnSite Boolean  @default(true) // hiện ở thẻ voucher trang chủ / cửa hàng / sản phẩm; false = mã riêng, khách phải biết mã
+  createdAt  DateTime @default(now())
 }

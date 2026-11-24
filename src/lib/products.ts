@@ -5,7 +5,8 @@ import { db } from "./db";
 
 // Các hàm đọc sản phẩm từ database — chỉ gọi được ở phía server (Server Component, Server Action).
 // "use cache": Next.js ghi nhớ kết quả, không phải hỏi database mỗi lần có người vào trang.
-// Khi sản phẩm thay đổi (vd: trang admin sửa giá), gọi revalidateTag("products") để làm mới.
+// Khi sản phẩm thay đổi (trang admin sửa/ẩn/thêm), server action gọi updateTag("products") để làm mới.
+// Cửa hàng chỉ thấy sản phẩm đang hiện (VISIBLE); sản phẩm admin ẩn đi coi như không tồn tại.
 
 const withColors = {
   colors: { orderBy: { position: "asc" } },
@@ -13,6 +14,8 @@ const withColors = {
 } satisfies Prisma.ProductInclude;
 
 export type ProductWithColors = Prisma.ProductGetPayload<{ include: typeof withColors }>;
+
+const VISIBLE = { active: true } satisfies Prisma.ProductWhereInput;
 
 export const SORT_OPTIONS = {
   newest: { label: "Mới nhất", orderBy: { createdAt: "desc" } },
@@ -41,7 +44,7 @@ export type ProductFilters = {
 };
 
 /** Bỏ dấu tiếng Việt để tìm kiếm: "Áo Sơ Mi" → "ao so mi" */
-function normalize(text: string) {
+export function normalize(text: string) {
   return text
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
@@ -60,7 +63,11 @@ export async function getCategories() {
 export async function getColorOptions() {
   "use cache";
   cacheTag("products");
-  const used = await db.productColor.findMany({ select: { family: true }, distinct: ["family"] });
+  const used = await db.productColor.findMany({
+    where: { product: VISIBLE },
+    select: { family: true },
+    distinct: ["family"],
+  });
   const families = new Set(used.map((c) => c.family));
   return Object.entries(COLOR_FAMILIES)
     .filter(([key]) => families.has(key))
@@ -75,6 +82,7 @@ export async function getProducts(filters: ProductFilters = {}) {
 
   const products = await db.product.findMany({
     where: {
+      ...VISIBLE,
       category: filters.category ? { slug: filters.category } : undefined,
       colors: filters.colors?.length ? { some: { family: { in: filters.colors } } } : undefined,
       price: price ? { gte: price.min, lte: price.max } : undefined,
@@ -97,26 +105,26 @@ export async function getProducts(filters: ProductFilters = {}) {
 export async function getFeaturedProducts() {
   "use cache";
   cacheTag("products");
-  return db.product.findMany({ where: { featured: true }, include: withColors, orderBy: { id: "desc" }, take: 8 });
+  return db.product.findMany({ where: { ...VISIBLE, featured: true }, include: withColors, orderBy: { id: "desc" }, take: 8 });
 }
 
 export async function getNewArrivals() {
   "use cache";
   cacheTag("products");
-  return db.product.findMany({ where: { isNew: true }, include: withColors, orderBy: { id: "desc" }, take: 8 });
+  return db.product.findMany({ where: { ...VISIBLE, isNew: true }, include: withColors, orderBy: { id: "desc" }, take: 8 });
 }
 
 export async function getProductBySlug(slug: string) {
   "use cache";
   cacheTag("products");
-  return db.product.findUnique({ where: { slug }, include: withColors });
+  return db.product.findFirst({ where: { ...VISIBLE, slug }, include: withColors });
 }
 
 export async function getRelatedProducts(productId: number, categoryId: number, take = 4) {
   "use cache";
   cacheTag("products");
   const others = await db.product.findMany({
-    where: { id: { not: productId } },
+    where: { ...VISIBLE, id: { not: productId } },
     include: withColors,
     orderBy: [{ featured: "desc" }, { id: "asc" }],
   });

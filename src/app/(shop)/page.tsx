@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ProductCard } from "@/components/ProductCard";
 import { VoucherCards } from "@/components/VoucherList";
 import { getCategories, getFeaturedProducts, getNewArrivals, getProducts } from "@/lib/products";
+import { getSiteVouchers } from "@/lib/voucher-data";
 
 const SERVICES = [
   { icon: Truck, title: "Miễn phí giao hàng", text: "Cho đơn từ 500.000₫" },
@@ -30,11 +31,12 @@ function SectionHeader({ title, href }: { title: string; href: string }) {
 }
 
 export default async function HomePage() {
-  const [newArrivals, featured, categories, all] = await Promise.all([
+  const [newArrivals, featured, categories, all, vouchers] = await Promise.all([
     getNewArrivals(),
     getFeaturedProducts(),
     getCategories(),
     getProducts(),
+    getSiteVouchers(),
   ]);
   const heroPhotos = (newArrivals.length >= 3 ? newArrivals : all).slice(0, 3).map((p) => ({ src: p.colors[0].image, alt: p.name }));
 
@@ -84,9 +86,11 @@ export default async function HomePage() {
       </section>
 
       {/* ===== Voucher ===== */}
-      <section className="mt-10">
-        <VoucherCards />
-      </section>
+      {vouchers.length > 0 && (
+        <section className="mt-10">
+          <VoucherCards vouchers={vouchers} />
+        </section>
+      )}
 
       {/* ===== Danh mục ===== */}
       <section className="mt-14">

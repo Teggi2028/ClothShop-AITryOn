@@ -3,7 +3,9 @@
 import { Ticket } from "lucide-react";
 import { useState } from "react";
 import { formatPrice } from "@/lib/format";
-import { VOUCHERS } from "@/lib/vouchers";
+import type { Voucher } from "@/lib/vouchers";
+
+// Danh sách mã do trang (server) đọc từ database rồi truyền xuống: getSiteVouchers() trong src/lib/voucher-data.ts
 
 function useCopy() {
   const [copied, setCopied] = useState<string | null>(null);
@@ -19,14 +21,15 @@ function useCopy() {
   return { copied, copy };
 }
 
-const short = (n: number) => `${n / 1000}K`;
+// 30000 → "30K"; số lẻ nghìn (admin nhập 25.500) thì ghi đủ "25.500₫"
+const short = (n: number) => (n % 1000 === 0 ? `${n / 1000}K` : formatPrice(n));
 
 /** Hàng thẻ voucher (trang chủ, trang cửa hàng) */
-export function VoucherCards() {
+export function VoucherCards({ vouchers }: { vouchers: Voucher[] }) {
   const { copied, copy } = useCopy();
   return (
     <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-      {VOUCHERS.map((v) => (
+      {vouchers.map((v) => (
         <div key={v.code} className="flex overflow-hidden rounded-md shadow-[0_1px_6px_rgba(0,0,0,0.12)]">
           <div className="grid w-14 shrink-0 place-items-center bg-promo">
             <Ticket className="text-ink" size={22} />
@@ -50,13 +53,13 @@ export function VoucherCards() {
 }
 
 /** Ô khuyến mãi viền đỏ đứt nét (trang chi tiết sản phẩm) */
-export function PromoBox() {
+export function PromoBox({ vouchers }: { vouchers: Voucher[] }) {
   const { copied, copy } = useCopy();
   return (
     <div className="relative mt-6 rounded-md border border-dashed border-sale px-4 pt-5 pb-4">
       <p className="absolute -top-3 left-3 bg-white px-2 text-[13px] font-extrabold text-sale uppercase">🎁 Khuyến mãi – ưu đãi</p>
       <ul className="space-y-1.5 text-[13px]">
-        {VOUCHERS.slice(0, 2).map((v) => (
+        {vouchers.slice(0, 2).map((v) => (
           <li key={v.code}>
             ✅ Nhập mã <b>{v.code}</b> giảm {short(v.amount)} cho đơn từ {short(v.minOrder)}{" "}
             <button onClick={() => copy(v.code)} className="text-sale hover:underline">
@@ -68,17 +71,19 @@ export function PromoBox() {
         <li>✅ Đổi hàng trong vòng 30 ngày</li>
         <li>✅ Thử áo bằng AI trước khi mua</li>
       </ul>
-      <div className="mt-4 flex flex-wrap gap-2">
-        {VOUCHERS.map((v) => (
-          <button
-            key={v.code}
-            onClick={() => copy(v.code)}
-            className="rounded-sm border border-sale px-2 py-0.5 text-xs font-semibold text-sale hover:bg-sale-soft"
-          >
-            {copied === v.code ? "Đã chép ✓" : v.code}
-          </button>
-        ))}
-      </div>
+      {vouchers.length > 0 && (
+        <div className="mt-4 flex flex-wrap gap-2">
+          {vouchers.map((v) => (
+            <button
+              key={v.code}
+              onClick={() => copy(v.code)}
+              className="rounded-sm border border-sale px-2 py-0.5 text-xs font-semibold text-sale hover:bg-sale-soft"
+            >
+              {copied === v.code ? "Đã chép ✓" : v.code}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

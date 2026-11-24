@@ -8,7 +8,8 @@ import { randomInt } from "node:crypto";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { shippingFeeFor } from "@/lib/format";
-import { checkVoucher } from "@/lib/vouchers";
+import { findActiveVoucher } from "@/lib/voucher-data";
+import { VOUCHER_NOT_FOUND, type Voucher, normalizeVoucherCode, voucherMinOrderError } from "@/lib/vouchers";
 
 const PHONE_VN = /^(0|\+84)(3|5|7|8|9)\d{8}$/;
 
@@ -59,7 +60,7 @@ export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> 
   const data = parsed.data;
 
   const products = await db.product.findMany({
-    where: { id: { in: data.items.map((i) => i.productId) } },
+    where: { id: { in: data.items.map((i) => i.productId) }, active: true }, // áo admin đã ẩn → không đặt được
     include: { colors: true },
   });
 
@@ -83,12 +84,16 @@ export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> 
   const subtotal = lines.reduce((sum, l) => sum + l.unitPrice * l.quantity, 0);
   const shippingFee = shippingFeeFor(subtotal);
 
-  // Mã giảm giá: kiểm tra lại ở server theo tạm tính thật
+  // Mã giảm giá: đọc lại từ database (admin có thể vừa tắt mã) + kiểm tra theo tạm tính thật
   let discount = 0;
+  let voucherCode: string | null = null;
   if (data.voucherCode) {
-    const voucher = checkVoucher(data.voucherCode, subtotal);
-    if (!voucher.ok) return { ok: false, fieldErrors: { voucherCode: [voucher.message] } };
-    discount = voucher.voucher.amount;
+    const voucher = await findActiveVoucher(data.voucherCode);
+    if (!voucher) return { ok: false, fieldErrors: { voucherCode: [VOUCHER_NOT_FOUND] } };
+    const minError = voucherMinOrderError(voucher, subtotal);
+    if (minError) return { ok: false, fieldErrors: { voucherCode: [minError] } };
+    discount = Math.min(voucher.amount, subtotal); // phòng hờ: không bao giờ giảm quá tiền hàng
+    voucherCode = voucher.code;
   }
 
   const order = await db.order.create({
@@ -100,7 +105,7 @@ export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> 
       address: data.address,
       note: data.note || null,
       subtotal,
-      voucherCode: discount > 0 ? data.voucherCode.toUpperCase() : null,
+      voucherCode,
       discount,
       shippingFee,
       total: subtotal - discount + shippingFee,
@@ -109,4 +114,17 @@ export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> 
   });
 
   return { ok: true, code: order.code };
+}
+
+export type VoucherLookup = { ok: true; voucher: Voucher } | { ok: false; message: string };
+
+/**
+ * Nút "Áp dụng" ở trang đặt hàng: hỏi server mã có tồn tại + đang bật không.
+ * Trình duyệt không giữ sẵn danh sách mã → mã riêng (không hiện trên web) không bị lộ.
+ * Điều kiện "đơn từ …" trình duyệt tự kiểm tra theo giỏ hàng; placeOrder kiểm tra lại lần cuối.
+ */
+export async function lookupVoucher(rawCode: string): Promise<VoucherLookup> {
+  const code = normalizeVoucherCode(String(rawCode ?? "")).slice(0, 30);
+  const voucher = code ? await findActiveVoucher(code) : null;
+  return voucher ? { ok: true, voucher } : { ok: false, message: VOUCHER_NOT_FOUND };
 }

@@ -44,6 +44,7 @@ next-env.d.ts
 # database SQLite (tạo lại bằng npm run db:setup)
 /prisma/*.db
 /prisma/*.db-journal
+/prisma/*.db.bak*
 
 # cấu hình riêng của công cụ trên máy
 /.claude/
@@ -51,3 +52,6 @@ next-env.d.ts
 # ảnh gốc bạn tải về + ảnh áo Savani chép sang public (bản quyền Savani — chỉ dùng cho đồ án, không đưa lên GitHub)
 /Cloth/
 /public/products/savani/
+
+# ảnh admin tải lên (trang quản trị) — dữ liệu, không phải mã nguồn
+/uploads/

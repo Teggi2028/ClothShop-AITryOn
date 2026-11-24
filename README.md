@@ -19,6 +19,15 @@ npm run db:setup       # tạo database SQLite + đổ 226 mẫu áo
 npm run dev            # chạy website ở chế độ phát triển
 ```
 
+**Trang quản trị** ở http://localhost:3000/admin — tạo tài khoản admin đầu tiên bằng:
+
+```bash
+npm run admin:create   # hỏi email, tên, mật khẩu (gõ mật khẩu không hiện ra màn hình)
+```
+
+> `npm run db:seed` chỉ đổ sản phẩm / mã giảm giá khi phần đó còn trống (giữ nguyên những gì đã sửa ở trang admin).
+> Muốn xoá hết sản phẩm và đổ lại từ `src/data/products.json`: `npm run db:reseed`.
+
 > **Ảnh sản phẩm** lấy từ savani.vn (bản quyền Savani, chỉ dùng cho đồ án) nên **không có trên GitHub**:
 > thư mục `Cloth/` và `public/products/savani/` nằm trong `.gitignore`. Máy khác muốn chạy cần chép thư mục
 > `Cloth/savani-ao-nam/` sang rồi chạy `npm run import:savani`.
@@ -45,7 +54,8 @@ Mở `.env.local`, dán khoá vào dòng `GEMINI_API_KEY=` (không có dấu cá
 | `npm run build` rồi `npm start` | Build và chạy bản tối ưu (production) |
 | `npm run lint` | Kiểm tra lỗi / quy tắc viết code |
 | `npm run import:savani` | Tạo lại dữ liệu + ảnh sản phẩm từ `Cloth/savani-ao-nam/` |
-| `npm run db:seed` | Xoá & tạo lại sản phẩm từ `src/data/products.json` (đơn hàng giữ nguyên) |
+| `npm run db:seed` | Đổ sản phẩm (từ `src/data/products.json`) + 4 mã giảm giá mặc định — chỉ phần nào còn trống |
+| `npm run db:reseed` | Xoá & tạo lại sản phẩm (đơn hàng, mã giảm giá giữ nguyên) |
 | `npm run db:studio` | Mở giao diện xem/sửa database trên trình duyệt |
 
 ## Cấu trúc thư mục

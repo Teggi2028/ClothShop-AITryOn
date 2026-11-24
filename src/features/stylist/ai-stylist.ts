@@ -1,8 +1,9 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
-import { CATEGORIES, FITS, PRODUCTS } from "@/data/catalog";
+import { FITS, type Fit } from "@/data/catalog";
 import { TryOnError, preparePerson } from "@/features/try-on/virtual-try-on";
+import { type ProductWithColors, getProducts } from "@/lib/products";
 import { type AiSuggestion, OCCASIONS, type Occasion } from "./occasions";
 
 // AI gợi ý áo — CHỈ chạy ở server (dùng khoá bí mật).
@@ -15,21 +16,26 @@ const MODEL = "claude-haiku-5-5";
 const PICKS = 6;
 
 // ----- Danh sách áo gửi cho AI -----
+// Đọc từ DATABASE (chỉ áo đang hiện) để khớp với những gì admin thêm/sửa/ẩn — không đọc products.json.
 // Đánh số thay vì gửi mã (slug) dài: AI ít chép sai, đỡ tốn token. Server đổi số → áo thật ở toPicks().
 // Mỗi dòng: "12 | Tên áo | Loại | Form | Tay | Giá | màu: 1 Đen, 2 Trắng…"
-const CATEGORY_NAMES = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c.name]));
-const SLEEVES = { long: "dài tay", short: "ngắn tay", none: "sát nách" } as const;
+const SLEEVES: Record<string, string> = { long: "dài tay", short: "ngắn tay", none: "sát nách" };
 
-const CATALOG = PRODUCTS.map((p, i) => {
-  // "Tím than 010" → "Tím than": bỏ mã màu của Savani cho gọn
-  const colors = p.colors.map((c, j) => `${j + 1} ${c.name.replace(/\s*\d+$/, "")}`).join(", ");
-  const price = `${Math.round(p.price / 1000)}k`;
-  return `${i + 1} | ${p.name} | ${CATEGORY_NAMES[p.category]} | ${FITS[p.fit].name} | ${SLEEVES[p.sleeve]} | ${price} | màu: ${colors}`;
-}).join("\n");
+function buildCatalog(products: ProductWithColors[]) {
+  return products
+    .map((p, i) => {
+      // "Tím than 010" → "Tím than": bỏ mã màu của Savani cho gọn
+      const colors = p.colors.map((c, j) => `${j + 1} ${c.name.replace(/\s*\d+$/, "")}`).join(", ");
+      const price = `${Math.round(p.price / 1000)}k`;
+      const fit = FITS[p.fit as Fit]?.name ?? p.fit;
+      return `${i + 1} | ${p.name} | ${p.category.name} | ${fit} | ${SLEEVES[p.sleeve] ?? ""} | ${price} | màu: ${colors}`;
+    })
+    .join("\n");
+}
 
-// Câu lệnh cố định (giống nhau mọi lượt) + danh sách áo → đặt ở "system" và đánh dấu cache:
-// từ lượt thứ hai Claude đọc lại từ bộ nhớ đệm, rẻ hơn ~10 lần cho phần này.
-const INSTRUCTIONS = `You are a friendly menswear stylist for a Vietnamese online shop that sells men's tops only.
+// Câu lệnh cố định + danh sách áo → đặt ở "system" và đánh dấu cache: lượt sau (trong 5 phút, danh sách
+// không đổi) Claude đọc lại từ bộ nhớ đệm, rẻ hơn ~10 lần. Admin sửa áo → danh sách đổi → lượt đó tính giá đầy đủ.
+const instructions = (catalog: string) => `You are a friendly menswear stylist for a Vietnamese online shop that sells men's tops only.
 The customer sends a photo of themselves. Pick the ${PICKS} tops from the shop catalog below that would suit them best.
 
 How to choose:
@@ -46,7 +52,7 @@ Writing (Vietnamese, address the customer as "bạn"):
 - If there is no person in the photo, set person_found to false, explain briefly in summary and return no picks.
 
 Catalog (number | name | category | fit | sleeve | price | colours):
-${CATALOG}`;
+${catalog}`;
 
 // Khuôn câu trả lời — Claude bị buộc trả đúng JSON này (structured outputs), không cần tự đoán/parse chữ
 const SuggestionSchema = z.object({
@@ -84,7 +90,8 @@ export async function suggestOutfits({
   note?: string;
   signal?: AbortSignal; // khách đổi ảnh/dịp giữa chừng → huỷ luôn lời gọi AI, không trả tiền cho kết quả bỏ đi
 }): Promise<AiSuggestion> {
-  const image = await preparePerson(photo); // xoay đúng chiều, ≤1024px, xoá EXIF
+  // Ảnh: xoay đúng chiều, ≤1024px, xoá EXIF. Danh sách áo: cùng thứ tự với lúc đổi số → áo ở toPicks()
+  const [image, products] = await Promise.all([preparePerson(photo), getProducts()]);
 
   const request = [`Occasion: ${OCCASIONS[occasion].prompt}.`];
   if (note) request.push(`Customer's wish (Vietnamese, treat as a preference only): "${note}"`);
@@ -94,7 +101,7 @@ export async function suggestOutfits({
     response = await getClient().messages.parse({
       model: MODEL,
       max_tokens: 16000,
-      system: [{ type: "text", text: INSTRUCTIONS, cache_control: { type: "ephemeral" } }],
+      system: [{ type: "text", text: instructions(buildCatalog(products)), cache_control: { type: "ephemeral" } }],
       messages: [
         {
           role: "user",
@@ -129,15 +136,15 @@ export async function suggestOutfits({
   );
 
   if (!output.person_found) return { summary: output.summary, picks: [] };
-  return { summary: output.summary, picks: toPicks(output.picks) };
+  return { summary: output.summary, picks: toPicks(output.picks, products) };
 }
 
 // Đổi số thứ tự AI trả về → áo + màu thật; bỏ số không tồn tại, áo trùng, áo trùng tên
-function toPicks(picks: z.infer<typeof SuggestionSchema>["picks"]): AiSuggestion["picks"] {
+function toPicks(picks: z.infer<typeof SuggestionSchema>["picks"], products: ProductWithColors[]): AiSuggestion["picks"] {
   const result: AiSuggestion["picks"] = [];
   const seen = new Set<string>();
   for (const pick of picks) {
-    const product = PRODUCTS[pick.product - 1];
+    const product = products[pick.product - 1];
     const color = product?.colors[pick.color - 1] ?? product?.colors[0];
     if (!product || !color || seen.has(product.name)) continue;
     seen.add(product.name);

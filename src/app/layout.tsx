@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { Mulish } from "next/font/google";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
 import { BRAND } from "@/lib/brand";
 import "./globals.css";
 
@@ -23,11 +21,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="vi" className={`${mulish.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col">
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
-      </body>
+      {/* Header/footer cửa hàng nằm ở (shop)/layout.tsx; trang admin có khung riêng ở admin/layout.tsx */}
+      <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );
 }

@@ -4,6 +4,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { ProductCard } from "@/components/ProductCard";
 import { productSku } from "@/lib/format";
 import { getProductBySlug, getRelatedProducts } from "@/lib/products";
+import { getSiteVouchers } from "@/lib/voucher-data";
 import { ProductPurchase } from "./ProductPurchase";
 
 export async function generateMetadata({ params }: PageProps<"/product/[slug]">): Promise<Metadata> {
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/product/[slug]">)
 export default async function ProductPage({ params }: PageProps<"/product/[slug]">) {
   const product = await getProductBySlug((await params).slug);
   if (!product) notFound();
-  const related = await getRelatedProducts(product.id, product.categoryId);
+  const [related, vouchers] = await Promise.all([getRelatedProducts(product.id, product.categoryId), getSiteVouchers()]);
 
   return (
     <div className="container-shop">
@@ -26,6 +27,7 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
       />
 
       <ProductPurchase
+        vouchers={vouchers}
         product={{
           id: product.id,
           sku: productSku(product.id),

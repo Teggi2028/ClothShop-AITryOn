@@ -13,6 +13,7 @@ import {
   getColorOptions,
   getProducts,
 } from "@/lib/products";
+import { getSiteVouchers } from "@/lib/voucher-data";
 import { SortSelect } from "./SortSelect";
 
 export const metadata: Metadata = { title: "Áo nam" };
@@ -37,10 +38,11 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
   const price = query.price && query.price in PRICE_RANGES ? (query.price as PriceRangeKey) : undefined;
   const colors = query.color?.split(",").filter(Boolean) ?? [];
 
-  const [categories, colorOptions, products] = await Promise.all([
+  const [categories, colorOptions, products, vouchers] = await Promise.all([
     getCategories(),
     getColorOptions(),
     getProducts({ category: query.category, colors, price, q: query.q, sort }),
+    getSiteVouchers(),
   ]);
   const current = categories.find((c) => c.slug === query.category);
   const pageCount = Math.max(1, Math.ceil(products.length / PAGE_SIZE));
@@ -70,9 +72,11 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
     <div className="container-shop">
       <Breadcrumb items={current ? [{ label: "Áo nam", href: "/shop" }, { label: current.name }] : [{ label: "Áo nam" }]} />
 
-      <div className="mt-6">
-        <VoucherCards />
-      </div>
+      {vouchers.length > 0 && (
+        <div className="mt-6">
+          <VoucherCards vouchers={vouchers} />
+        </div>
+      )}
 
       <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
         <h1 className="section-title">{title}</h1>

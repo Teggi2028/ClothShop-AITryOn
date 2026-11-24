@@ -1,8 +1,8 @@
 import { GoogleGenAI } from "@google/genai";
 import { readFile } from "node:fs/promises";
-import path from "node:path";
 import sharp from "sharp";
 import type { CategorySlug } from "@/data/catalog";
+import { imageFilePath } from "@/lib/image-file";
 
 // Thử đồ bằng AI — CHỈ chạy ở server (dùng file hệ thống + khoá bí mật).
 // Dùng Gemini "Nano Banana" của Google: gửi ảnh người + ảnh áo + câu lệnh, AI trả về ảnh người đó mặc áo.
@@ -127,9 +127,13 @@ export async function preparePerson(input: Buffer) {
 
 // Ảnh áo (SVG hoặc ảnh chụp) → JPEG nền trắng, đặt giữa khung 3:4
 async function prepareGarment(garmentPath: string) {
-  const publicDir = path.join(process.cwd(), "public");
-  const file = path.join(publicDir, garmentPath);
-  if (!file.startsWith(publicDir + path.sep)) throw new TryOnError("Ảnh áo không hợp lệ.", 400);
+  // Ảnh Savani ở public/, ảnh admin tải lên ở uploads/ — imageFilePath chọn đúng thư mục và chặn "../"
+  let file: string;
+  try {
+    file = imageFilePath(garmentPath);
+  } catch {
+    throw new TryOnError("Ảnh áo không hợp lệ.", 400);
+  }
 
   return sharp(await readFile(file), { density: 300 }) // density: vẽ SVG ở độ phân giải cao cho nét
     .flatten({ background: "#ffffff" })

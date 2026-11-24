@@ -214,10 +214,30 @@ ClothShop-AITryOn/
   - [ ] **Bạn làm:** gom 15–20 ảnh thật (webcam, từ đầu đến hông, dang tay nhẹ; đủ 3 dáng và 3 tông da) → chạy trang hiệu chỉnh → gửi CSV / ngưỡng đề xuất để sửa `SHAPE_THRESHOLDS`, `ITA_THRESHOLDS`.
 - [ ] (Sau) Gợi ý size — cần bảng size thật (chiều cao/cân nặng → S/M/L, cỡ cổ 38–44)
 
-### Giai đoạn 7 — Trang quản trị (Admin) (≈ 3–4 buổi)
-- [ ] Đăng nhập admin (Auth.js)
-- [ ] Thêm/sửa/xoá sản phẩm, upload ảnh, **công cụ đặt điểm neo vai** cho ảnh try-on (kéo 2 chấm lên ảnh)
-- [ ] Xem & cập nhật trạng thái đơn hàng
+### Giai đoạn 7 — Trang quản trị `/admin` (≈ 5–6 buổi) — chốt 24/11/2026
+**Đã chốt với người dùng:** đăng nhập bằng bảng tài khoản trong DB; làm đủ A1–A7; trợ lý viết code + giải thích.
+**Giao diện:** cùng phong cách web hiện tại (nền trắng, giá đỏ, font Mulish, token trong `globals.css`).
+**Ít chữ** — nhìn là hiểu: nhãn ngắn, icon + số, trạng thái bằng màu; không cần đoạn hướng dẫn.
+Bỏ mục cũ "công cụ đặt điểm neo vai" (AR đã bỏ từ 31/10).
+
+- [x] **A0. Chuẩn bị dữ liệu** — DB là nguồn chính từ đây:
+  - `db:seed` hiện XOÁ SẠCH rồi đổ lại → đổi thành chỉ đổ khi DB trống (hoặc phải thêm cờ `--reset`)
+  - AI gợi ý (`ai-stylist.ts`) đang đọc `products.json` → chuyển sang đọc DB, chỉ lấy áo đang hiện
+  - Thêm cột `Product.active` (ẩn/hiện), bảng `AdminUser`, bảng `Voucher`
+- [x] **A1. Đăng nhập** — `/admin/login`; `AdminUser` (email + mật khẩu băm bằng `scrypt` có sẵn của Node);
+  cookie phiên mã hoá, `httpOnly`; `proxy.ts` chặn `/admin/*` (lớp ngoài) + mọi server action kiểm tra lại
+  phiên (lớp trong — theo hướng dẫn Next 16); giới hạn số lần đăng nhập sai.
+  Tạo admin đầu tiên bằng lệnh `npm run admin:create` (không có mật khẩu mặc định).
+- [x] **A2. Khung** — thanh bên: Tổng quan · Đơn hàng · Sản phẩm · Mã giảm giá · Đăng xuất
+- [x] **A3. Đơn hàng** — bảng đơn (mã, khách, tổng, trạng thái màu, ngày); lọc trạng thái, tìm mã/SĐT;
+  trang chi tiết + nút chuyển trạng thái (PENDING → CONFIRMED → SHIPPING → DONE, hoặc CANCELLED)
+- [x] **A4. Sửa / ẩn sản phẩm** — bảng có ảnh nhỏ, tìm kiếm, lọc danh mục; form sửa giá, giá gốc, mô tả,
+  chất liệu, size, form, danh mục, Mới/Nổi bật; công tắc ẩn/hiện. Lưu xong làm mới cache `"products"`
+- [x] **A5. Thêm sản phẩm + tải ảnh** — form tạo mới, thêm từng màu (tên, họ màu, ảnh) → ảnh lưu
+  `uploads/products/` (KHÔNG phải public/ — xem CONTEXT.md) (kiểm tra loại + dung lượng, `sharp` chuẩn hoá về JPEG nền trắng)
+- [x] **A6. Tổng quan** — ô số: đơn hôm nay, doanh thu 7 ngày, đơn chờ xử lý; áo bán chạy (+ biểu đồ cột 7 ngày, 5 đơn mới)
+- [x] **A7. Mã giảm giá** — chuyển `VOUCHERS` từ code vào bảng `Voucher`; thêm/sửa/tắt mã;
+  trang đặt hàng đọc từ DB (+ mã riêng không hiện trên web, xoá mã chưa ai dùng)
 
 ### Giai đoạn 8 — Hoàn thiện & Đưa lên mạng (≈ 2 buổi)
 - [ ] Kiểm tra trên nhiều laptop / trình duyệt (Chrome, Edge, Firefox)
