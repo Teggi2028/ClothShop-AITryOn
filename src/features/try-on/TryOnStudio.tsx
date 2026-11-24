@@ -463,7 +463,7 @@ export function TryOnStudio({
                 </ul>
                 <p className="mt-6 flex items-start gap-3 text-left text-xs text-white/50">
                   <ShieldCheck className="mt-0.5 shrink-0 text-promo" size={16} strokeWidth={1.4} />
-                  Khi bấm “Mặc thử”, ảnh của bạn được gửi tới AI Gemini của Google để tạo ảnh (không dùng để huấn luyện AI). Cửa hàng không lưu ảnh của bạn.
+                  Ảnh của bạn được gửi tới AI để gợi ý áo (Claude của Anthropic) và khi bấm “Mặc thử” để tạo ảnh (Gemini của Google). Cửa hàng không lưu ảnh của bạn.
                 </p>
               </>
             )}
@@ -631,6 +631,7 @@ export function TryOnStudio({
           <StylistPanel
             products={products}
             photoUrl={photo?.url ?? null}
+            photoBlob={photo?.blob ?? null}
             analyzing={!!photo && (photoCheck.status === "checking" || skin === undefined)}
             body={body}
             skin={skin}

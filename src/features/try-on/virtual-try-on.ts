@@ -111,8 +111,9 @@ export async function generateTryOn({
   return sharp(Buffer.from(data, "base64")).jpeg({ quality: 90 }).toBuffer();
 }
 
-// Xoay đúng chiều theo EXIF, thu nhỏ, đổi sang JPEG — đồng thời xoá EXIF (vị trí GPS, đời máy…)
-async function preparePerson(input: Buffer) {
+// Xoay đúng chiều theo EXIF, thu nhỏ, đổi sang JPEG — đồng thời xoá EXIF (vị trí GPS, đời máy…).
+// Dùng chung với AI gợi ý áo (features/stylist/ai-stylist.ts).
+export async function preparePerson(input: Buffer) {
   try {
     return await sharp(input)
       .rotate()

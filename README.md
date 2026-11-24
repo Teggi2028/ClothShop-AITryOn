@@ -2,6 +2,8 @@
 
 Đồ án: website bán áo, trong đó khách **chụp ảnh bằng webcam (hoặc tải ảnh lên), chọn áo, và AI tạo ảnh khách đang mặc chiếc áo đó**.
 AI là **Gemini "Nano Banana 2.1"** của Google (`gemini-nano-banana-2.1`), trả phí theo lượt (~$0.037/ảnh).
+Tab "Gợi ý cho bạn" dùng **Claude Haiku 5.5** của Anthropic (`claude-haiku-5-5`, ~$0.002/lượt): nhìn ảnh khách + dịp mặc → chọn áo đang bán kèm lý do.
+Hai AI dùng hai khoá riêng trong `.env.local`: `GEMINI_API_KEY` và `ANTHROPIC_API_KEY` (mẫu ở `.env.example`).
 
 - Kế hoạch & lộ trình: [PLAN.md](PLAN.md)
 - Quy chuẩn giao diện / thương hiệu: [BRAND.md](BRAND.md)
