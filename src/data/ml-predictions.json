@@ -1,0 +1,1213 @@
+{
+ "trainedAt": "2026-12-12T05:03:54+00:00",
+ "model": "RandomForest",
+ "rows": 226,
+ "metrics": {
+  "f1": 0.662,
+  "f1Std": 0.087,
+  "auc": 0.876,
+  "aucStd": 0.063,
+  "accuracy": 0.8,
+  "baselineF1": 0.221,
+  "baselineAuc": 0.499
+ },
+ "importance": [
+  {
+   "feature": "price",
+   "label": "Giá bán",
+   "value": 0.0715
+  },
+  {
+   "feature": "category",
+   "label": "Loại áo",
+   "value": 0.0312
+  },
+  {
+   "feature": "n_colors",
+   "label": "Số màu",
+   "value": 0.0217
+  },
+  {
+   "feature": "discount_pct",
+   "label": "% giảm giá",
+   "value": 0.0168
+  },
+  {
+   "feature": "polyester_pct",
+   "label": "% Polyester",
+   "value": 0.0088
+  },
+  {
+   "feature": "is_new",
+   "label": "Hàng mới",
+   "value": 0.008
+  },
+  {
+   "feature": "cotton_pct",
+   "label": "% Cotton",
+   "value": 0.007
+  },
+  {
+   "feature": "spandex_pct",
+   "label": "% Spandex (co giãn)",
+   "value": 0.0058
+  },
+  {
+   "feature": "viscose_pct",
+   "label": "% Viscose",
+   "value": 0.0037
+  },
+  {
+   "feature": "sleeve",
+   "label": "Tay áo",
+   "value": 0.0019
+  },
+  {
+   "feature": "n_sizes",
+   "label": "Số size",
+   "value": 0.0018
+  },
+  {
+   "feature": "modal_pct",
+   "label": "% Modal",
+   "value": -0.0021
+  },
+  {
+   "feature": "fit",
+   "label": "Form áo",
+   "value": -0.0022
+  }
+ ],
+ "products": {
+  "so-mi-dai-tay-nam-mlsa072k6": {
+   "probability": 0.016,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa071k6": {
+   "probability": 0.049,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa064k6": {
+   "probability": 0.149,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa057k6": {
+   "probability": 0.097,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa053k6": {
+   "probability": 0.052,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa049k6": {
+   "probability": 0.041,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa045k6": {
+   "probability": 0.041,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa034k6-1": {
+   "probability": 0.263,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa033k6": {
+   "probability": 0.038,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-ni-co-be-nam-manp001w6": {
+   "probability": 0.103,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-giu-nhiet-co-tron-nam-mgnr103w6": {
+   "probability": 0.712,
+   "predicted": true,
+   "actual": false
+  },
+  "ao-khoac-lot-lua-nam-maks004w6": {
+   "probability": 0.311,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa058k6": {
+   "probability": 0.153,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa020k6": {
+   "probability": 0.057,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-giu-nhiet-co-cao-nam-mgnc002w6": {
+   "probability": 0.232,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-ni-co-tron-nam-mana103w5": {
+   "probability": 0.445,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-khoac-lot-thuong-nam-makt079w5": {
+   "probability": 0.588,
+   "predicted": true,
+   "actual": true
+  },
+  "ao-giu-nhiet-co-cao-nam-mgnc005w5": {
+   "probability": 0.756,
+   "predicted": true,
+   "actual": true
+  },
+  "ao-giu-nhiet-co-tron-nam-mgnr002w5": {
+   "probability": 0.86,
+   "predicted": true,
+   "actual": true
+  },
+  "ao-khoac-lot-long-nam-makl066w5-4": {
+   "probability": 0.627,
+   "predicted": true,
+   "actual": true
+  },
+  "ao-thun-dai-tay-co-tron-nam-mltr102w5-4": {
+   "probability": 0.876,
+   "predicted": true,
+   "actual": true
+  },
+  "ao-khoac-lot-thuong-nam-makt054w5-5": {
+   "probability": 0.709,
+   "predicted": true,
+   "actual": false
+  },
+  "ao-thun-dai-tay-co-tron-nam-mltr100w5": {
+   "probability": 0.725,
+   "predicted": true,
+   "actual": true
+  },
+  "ao-khoac-lot-thuong-nam-makt069w5": {
+   "probability": 0.724,
+   "predicted": true,
+   "actual": false
+  },
+  "ao-khoac-lot-thuong-nam-makt063w5": {
+   "probability": 0.615,
+   "predicted": true,
+   "actual": false
+  },
+  "ao-khoac-lot-thuong-nam-makt050w5": {
+   "probability": 0.726,
+   "predicted": true,
+   "actual": false
+  },
+  "ao-khoac-lot-long-nam-makl082w5": {
+   "probability": 0.696,
+   "predicted": true,
+   "actual": false
+  },
+  "ao-thun-dai-tay-co-tron-gia-dinh-nam-mtfl001w5": {
+   "probability": 0.877,
+   "predicted": true,
+   "actual": true
+  },
+  "ao-gio-co-mu-gia-dinh-nam-mgfa002w5": {
+   "probability": 0.807,
+   "predicted": true,
+   "actual": true
+  },
+  "ao-giu-nhiet-co-tron-nam-mgnr003w5": {
+   "probability": 0.85,
+   "predicted": true,
+   "actual": false
+  },
+  "ao-ni-co-tron-cap-doi-nam-maca100w5": {
+   "probability": 0.43,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-gio-khong-mu-nam-magk001w5": {
+   "probability": 0.786,
+   "predicted": true,
+   "actual": true
+  },
+  "ao-giu-nhiet-co-cao-nam-mgnc001w5": {
+   "probability": 0.782,
+   "predicted": true,
+   "actual": false
+  },
+  "ao-gio-co-mu-gia-dinh-nam-mgfa003w5": {
+   "probability": 0.642,
+   "predicted": true,
+   "actual": true
+  },
+  "ao-gio-co-mu-gia-dinh-nam-mgfa001w5": {
+   "probability": 0.841,
+   "predicted": true,
+   "actual": true
+  },
+  "ao-ni-co-tron-cap-doi-nam-maca003w6": {
+   "probability": 0.236,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-giu-nhiet-co-cao-nam-mgnc001w6": {
+   "probability": 0.712,
+   "predicted": true,
+   "actual": false
+  },
+  "ao-giu-nhiet-co-tron-nam-mgnr102w6": {
+   "probability": 0.255,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-gio-co-mu-dong-phuc-nam-mgua001w6": {
+   "probability": 0.678,
+   "predicted": true,
+   "actual": false
+  },
+  "ao-gio-co-mu-gia-dinh-nam-mgfa002w6-2": {
+   "probability": 0.309,
+   "predicted": false,
+   "actual": true
+  },
+  "ao-khoac-lot-thuong-nam-mfja010w6": {
+   "probability": 0.167,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-giu-nhiet-co-cao-nam-mgnc003w6": {
+   "probability": 0.816,
+   "predicted": true,
+   "actual": true
+  },
+  "ao-ni-co-tron-nam-mana004w6": {
+   "probability": 0.134,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-thun-dai-tay-co-tron-gia-dinh-nam-mtfl004w6": {
+   "probability": 0.397,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa027k6": {
+   "probability": 0.018,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-khoac-det-kim-nam-lkta001w6-1": {
+   "probability": 0.155,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-giu-nhiet-co-cao-nam-mgnc004w6-1": {
+   "probability": 0.189,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-gio-co-mu-gia-dinh-nam-mgfa001w6": {
+   "probability": 0.68,
+   "predicted": true,
+   "actual": false
+  },
+  "ao-khoac-lot-thuong-nam-mltr003w6": {
+   "probability": 0.441,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa068k6": {
+   "probability": 0.12,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-giu-nhiet-co-tron-nam-mgnr100w6": {
+   "probability": 0.826,
+   "predicted": true,
+   "actual": true
+  },
+  "ao-ni-co-tron-nam-mana009w6": {
+   "probability": 0.115,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-thun-dai-tay-co-tron-nam-mltr005w6": {
+   "probability": 0.551,
+   "predicted": true,
+   "actual": true
+  },
+  "ao-giu-nhiet-co-tron-nam-mgnr101w6": {
+   "probability": 0.455,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-thun-dai-tay-co-tron-gia-dinh-nam-mtfl002w6": {
+   "probability": 0.559,
+   "predicted": true,
+   "actual": false
+  },
+  "ao-thun-dai-tay-co-tron-nam-mltr004w6": {
+   "probability": 0.835,
+   "predicted": true,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa005k6": {
+   "probability": 0.368,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa077k6": {
+   "probability": 0.251,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-sat-nach-nam-mtta003s6-1": {
+   "probability": 0.699,
+   "predicted": true,
+   "actual": true
+  },
+  "ao-ni-co-tron-nam-mana100w5": {
+   "probability": 0.446,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-polo-ngan-tay-nam-mpsa022s6": {
+   "probability": 0.857,
+   "predicted": true,
+   "actual": true
+  },
+  "ao-thun-ngan-tay-co-tron-nam-mtsa030s6": {
+   "probability": 0.846,
+   "predicted": true,
+   "actual": true
+  },
+  "so-mi-dai-tay-nam-mlsa078k6-1": {
+   "probability": 0.145,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-thun-dai-tay-co-tron-nam-mltr001w6": {
+   "probability": 0.697,
+   "predicted": true,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa008k6": {
+   "probability": 0.262,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa079k6": {
+   "probability": 0.061,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-thun-dai-tay-co-tron-nam-mltr006w6": {
+   "probability": 0.522,
+   "predicted": true,
+   "actual": false
+  },
+  "ao-polo-ngan-tay-nam-mpsa453s6": {
+   "probability": 0.733,
+   "predicted": true,
+   "actual": true
+  },
+  "so-mi-dai-tay-nam-mlsa076k6": {
+   "probability": 0.304,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-polo-ngan-tay-cap-doi-nam-mpca006s6": {
+   "probability": 0.893,
+   "predicted": true,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa012k6-1": {
+   "probability": 0.231,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa004k6": {
+   "probability": 0.015,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa010k6": {
+   "probability": 0.084,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-polo-ngan-tay-nam-mpsa402s6": {
+   "probability": 0.643,
+   "predicted": true,
+   "actual": true
+  },
+  "ao-polo-ngan-tay-dong-phuc-nam-mpua013s6-1": {
+   "probability": 0.793,
+   "predicted": true,
+   "actual": true
+  },
+  "so-mi-dai-tay-nam-mlsa003k6": {
+   "probability": 0.083,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa001k6": {
+   "probability": 0.193,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa007k6": {
+   "probability": 0.132,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-polo-ngan-tay-gia-dinh-nam-mpfa009s6": {
+   "probability": 0.804,
+   "predicted": true,
+   "actual": false
+  },
+  "ao-polo-ngan-tay-nam-lpsa125s6": {
+   "probability": 0.193,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-polo-ngan-tay-nam-lpsa115s6": {
+   "probability": 0.107,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-polo-ngan-tay-nam-mpsa007s6": {
+   "probability": 0.894,
+   "predicted": true,
+   "actual": false
+  },
+  "ao-polo-ngan-tay-nam-mpsa303s6": {
+   "probability": 0.793,
+   "predicted": true,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa088k6": {
+   "probability": 0.083,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa081k6": {
+   "probability": 0.246,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-polo-ngan-tay-nam-mpsa216s6": {
+   "probability": 0.539,
+   "predicted": true,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa011k6": {
+   "probability": 0.016,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa009k6": {
+   "probability": 0.017,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa083k6": {
+   "probability": 0.006,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa082k6": {
+   "probability": 0.084,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa056s6": {
+   "probability": 0.215,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa089s6": {
+   "probability": 0.216,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa080k6-1": {
+   "probability": 0.214,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-polo-ngan-tay-nam-lpsa117s6": {
+   "probability": 0.134,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-polo-ngan-tay-nam-lpsa111s6": {
+   "probability": 0.149,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-polo-ngan-tay-nam-lpsa110s6": {
+   "probability": 0.322,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-polo-ngan-tay-nam-mpsa021s6": {
+   "probability": 0.807,
+   "predicted": true,
+   "actual": true
+  },
+  "so-mi-ngan-tay-nam-mssa059s6": {
+   "probability": 0.354,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa048s6": {
+   "probability": 0.084,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa047s6": {
+   "probability": 0.154,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa075s6": {
+   "probability": 0.119,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa078s6": {
+   "probability": 0.032,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-polo-ngan-tay-nam-mpsa310s6": {
+   "probability": 0.733,
+   "predicted": true,
+   "actual": true
+  },
+  "so-mi-ngan-tay-nam-mssa058s6": {
+   "probability": 0.146,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa042s6": {
+   "probability": 0.426,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-polo-ngan-tay-nam-lpsa106s6": {
+   "probability": 0.136,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-polo-ngan-tay-nam-lpsa102s6": {
+   "probability": 0.192,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-polo-ngan-tay-nam-mpsa305s6": {
+   "probability": 0.615,
+   "predicted": true,
+   "actual": true
+  },
+  "so-mi-ngan-tay-nam-mssa057s6": {
+   "probability": 0.215,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa079s6": {
+   "probability": 0.018,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa074s6": {
+   "probability": 0.159,
+   "predicted": false,
+   "actual": true
+  },
+  "ao-polo-ngan-tay-gia-dinh-nam-mpfa003s6": {
+   "probability": 0.978,
+   "predicted": true,
+   "actual": true
+  },
+  "so-mi-ngan-tay-nam-mssa077s6": {
+   "probability": 0.026,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa037s6": {
+   "probability": 0.318,
+   "predicted": false,
+   "actual": true
+  },
+  "ao-polo-ngan-tay-gia-dinh-nam-mpfa006s6": {
+   "probability": 0.89,
+   "predicted": true,
+   "actual": true
+  },
+  "ao-polo-ngan-tay-nam-lpsa101s6": {
+   "probability": 0.195,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-polo-ngan-tay-nam-mpsa401s6": {
+   "probability": 0.831,
+   "predicted": true,
+   "actual": true
+  },
+  "so-mi-ngan-tay-nam-mssa061s6": {
+   "probability": 0.043,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa012s6": {
+   "probability": 0.116,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa046s6": {
+   "probability": 0.482,
+   "predicted": false,
+   "actual": true
+  },
+  "so-mi-ngan-tay-nam-mssa005s6": {
+   "probability": 0.284,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa076s6": {
+   "probability": 0.106,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-polo-ngan-tay-nam-lpsa112s6": {
+   "probability": 0.173,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa073s6": {
+   "probability": 0.083,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa043s6": {
+   "probability": 0.311,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa086s6": {
+   "probability": 0.022,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa014k6": {
+   "probability": 0.228,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-polo-ngan-tay-nam-mpsa302s6": {
+   "probability": 0.855,
+   "predicted": true,
+   "actual": true
+  },
+  "ao-polo-ngan-tay-dong-phuc-nam-mpua014s6": {
+   "probability": 0.936,
+   "predicted": true,
+   "actual": true
+  },
+  "ao-thun-ngan-tay-co-tron-nam-mtsa014s6": {
+   "probability": 0.643,
+   "predicted": true,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa071s6": {
+   "probability": 0.05,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa013s6": {
+   "probability": 0.129,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa051s6": {
+   "probability": 0.119,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa052s6": {
+   "probability": 0.066,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa036s6": {
+   "probability": 0.1,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa044s6": {
+   "probability": 0.614,
+   "predicted": true,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa022s6": {
+   "probability": 0.508,
+   "predicted": true,
+   "actual": true
+  },
+  "so-mi-ngan-tay-nam-mssa024s6": {
+   "probability": 0.151,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa065s6": {
+   "probability": 0.436,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa034s6": {
+   "probability": 0.393,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa085s6": {
+   "probability": 0.108,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa023s6": {
+   "probability": 0.205,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa013k6": {
+   "probability": 0.095,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa028s6": {
+   "probability": 0.181,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa025s6": {
+   "probability": 0.271,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa084s6": {
+   "probability": 0.018,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa007s6": {
+   "probability": 0.069,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa032s6": {
+   "probability": 0.048,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa031s6": {
+   "probability": 0.248,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa087s6": {
+   "probability": 0.026,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-thun-ngan-tay-co-tron-cap-doi-nam-mtca006s6": {
+   "probability": 0.767,
+   "predicted": true,
+   "actual": true
+  },
+  "so-mi-ngan-tay-nam-mssa014s6": {
+   "probability": 0.66,
+   "predicted": true,
+   "actual": true
+  },
+  "ao-thun-ngan-tay-co-tron-gia-dinh-nam-mtfs008s6": {
+   "probability": 0.756,
+   "predicted": true,
+   "actual": true
+  },
+  "so-mi-ngan-tay-nam-mssa026s6": {
+   "probability": 0.295,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa029s6": {
+   "probability": 0.133,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa027s6": {
+   "probability": 0.183,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa030s6": {
+   "probability": 0.096,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-thun-ngan-tay-co-tron-gia-dinh-nam-mtfs002s6-1": {
+   "probability": 0.465,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa072s6": {
+   "probability": 0.194,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa038s6": {
+   "probability": 0.137,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa006s6": {
+   "probability": 0.144,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa054s6-1": {
+   "probability": 0.687,
+   "predicted": true,
+   "actual": true
+  },
+  "ao-polo-ngan-tay-nam-mpsa403s6": {
+   "probability": 0.479,
+   "predicted": false,
+   "actual": true
+  },
+  "so-mi-ngan-tay-nam-mssa040s6": {
+   "probability": 0.226,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-polo-ngan-tay-dong-phuc-nam-mpua026s6": {
+   "probability": 0.798,
+   "predicted": true,
+   "actual": true
+  },
+  "ao-polo-ngan-tay-nam-mpsa212s6": {
+   "probability": 0.633,
+   "predicted": true,
+   "actual": true
+  },
+  "ao-polo-ngan-tay-nam-mpsa327s6-1": {
+   "probability": 0.665,
+   "predicted": true,
+   "actual": true
+  },
+  "ao-polo-ngan-tay-nam-mpsa163s6-1": {
+   "probability": 0.863,
+   "predicted": true,
+   "actual": true
+  },
+  "so-mi-ngan-tay-nam-mssa067s6": {
+   "probability": 0.151,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa035s6": {
+   "probability": 0.454,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa066s6": {
+   "probability": 0.125,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-thun-ngan-tay-co-tron-nam-mtsa007s6": {
+   "probability": 0.539,
+   "predicted": true,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa017s6": {
+   "probability": 0.069,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa021s6": {
+   "probability": 0.443,
+   "predicted": false,
+   "actual": true
+  },
+  "so-mi-dai-tay-nam-mlsa564k6-1": {
+   "probability": 0.328,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa069s6": {
+   "probability": 0.069,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa063s6-1": {
+   "probability": 0.45,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa033s6": {
+   "probability": 0.554,
+   "predicted": true,
+   "actual": false
+  },
+  "so-mi-ngan-tay-nam-mssa018s6": {
+   "probability": 0.129,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-thun-ngan-tay-co-tron-nam-mtsa010s6-1": {
+   "probability": 0.419,
+   "predicted": false,
+   "actual": true
+  },
+  "so-mi-ngan-tay-nam-mssa016s6": {
+   "probability": 0.539,
+   "predicted": true,
+   "actual": true
+  },
+  "ao-thun-ngan-tay-co-tron-nam-mtsa109s6": {
+   "probability": 0.886,
+   "predicted": true,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa558k6": {
+   "probability": 0.178,
+   "predicted": false,
+   "actual": true
+  },
+  "so-mi-dai-tay-nam-mlsa551k5": {
+   "probability": 0.056,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa550k5": {
+   "probability": 0.056,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa559k5": {
+   "probability": 0.222,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa575k5": {
+   "probability": 0.398,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-polo-ngan-tay-nam-lpsa550s6": {
+   "probability": 0.145,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-polo-ngan-tay-nam-lps307s5": {
+   "probability": 0.354,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-polo-ngan-tay-dong-phuc-nam-mpu011s5": {
+   "probability": 0.794,
+   "predicted": true,
+   "actual": true
+  },
+  "ao-thun-ngan-tay-co-co-mps006s5": {
+   "probability": 0.896,
+   "predicted": true,
+   "actual": false
+  },
+  "ao-polo-ngan-tay-nam-lps409s5": {
+   "probability": 0.103,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-polo-ngan-tay-nam-lps095s5": {
+   "probability": 0.232,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-polo-ngan-tay-nam-lps305s5": {
+   "probability": 0.155,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-polo-ngan-tay-nam-lps070s5": {
+   "probability": 0.078,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-khoac-lot-long-nam-makl078w5": {
+   "probability": 0.729,
+   "predicted": true,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa548k5": {
+   "probability": 0.226,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-khoac-lot-bong-nam-lakb005w5": {
+   "probability": 0.209,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-khoac-da-nam-mfja013w5": {
+   "probability": 0.451,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-gio-khong-mu-nam-magk008w5": {
+   "probability": 0.847,
+   "predicted": true,
+   "actual": true
+  },
+  "ao-mang-to-ngan-nam-mmtn002w5": {
+   "probability": 0.56,
+   "predicted": true,
+   "actual": false
+  },
+  "ao-ni-co-tron-cap-doi-nam-maca001w5": {
+   "probability": 0.319,
+   "predicted": false,
+   "actual": true
+  },
+  "so-mi-dai-tay-nam-mlsa560k5": {
+   "probability": 0.224,
+   "predicted": false,
+   "actual": true
+  },
+  "ao-khoac-lot-bong-nam-lakb008w5": {
+   "probability": 0.247,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-khoac-lot-bong-nam-lakb002w5": {
+   "probability": 0.204,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-khoac-lot-bong-nam-lakb010w5": {
+   "probability": 0.247,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-khoac-da-nam-mfja010w5": {
+   "probability": 0.184,
+   "predicted": false,
+   "actual": true
+  },
+  "ao-khoac-det-kim-nam-lkta001w5": {
+   "probability": 0.362,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-khoac-lot-long-nam-makl064w5": {
+   "probability": 0.563,
+   "predicted": true,
+   "actual": true
+  },
+  "ao-khoac-lot-thuong-nam-makt072w5": {
+   "probability": 0.551,
+   "predicted": true,
+   "actual": false
+  },
+  "ao-ni-co-tron-nam-mana012w5": {
+   "probability": 0.294,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-khoac-lot-long-nam-makl076w5": {
+   "probability": 0.42,
+   "predicted": false,
+   "actual": true
+  },
+  "ao-khoac-lot-bong-nam-lakb007w5": {
+   "probability": 0.111,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa549k5": {
+   "probability": 0.198,
+   "predicted": false,
+   "actual": false
+  },
+  "so-mi-dai-tay-nam-mlsa557k5": {
+   "probability": 0.166,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-ni-co-tron-nam-mana005w5": {
+   "probability": 0.23,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-khoac-lot-bong-nam-lakb009w5": {
+   "probability": 0.338,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-khoac-lot-bong-nam-lakb004w5": {
+   "probability": 0.107,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-khoac-da-lon-nam-mjda003w5": {
+   "probability": 0.607,
+   "predicted": true,
+   "actual": true
+  },
+  "ao-tran-bong-nam-mapb014w5": {
+   "probability": 0.579,
+   "predicted": true,
+   "actual": false
+  },
+  "ao-thun-dai-tay-co-tron-nam-mltr001w5": {
+   "probability": 0.858,
+   "predicted": true,
+   "actual": true
+  },
+  "ao-ni-co-tron-nam-mana004w5-1": {
+   "probability": 0.645,
+   "predicted": true,
+   "actual": false
+  },
+  "ao-khoac-lot-long-nam-makl065w5": {
+   "probability": 0.57,
+   "predicted": true,
+   "actual": true
+  },
+  "ao-ni-co-tron-nam-mana002w5": {
+   "probability": 0.468,
+   "predicted": false,
+   "actual": false
+  },
+  "ao-khoac-lot-thuong-nam-makt081w5-3": {
+   "probability": 0.673,
+   "predicted": true,
+   "actual": false
+  },
+  "ao-thun-dai-tay-co-tron-nam-mltr004w5": {
+   "probability": 0.686,
+   "predicted": true,
+   "actual": true
+  }
+ }
+}

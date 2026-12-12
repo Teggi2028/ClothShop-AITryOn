@@ -75,11 +75,11 @@
 - `npm run lint` + `npm run build`; xem trang ở 1366 và 375 px.
 - `ml/README.md`: cách chạy, bảng điểm các mô hình, hình EDA, hạn chế.
 
-## 4. Còn chờ người dùng quyết (hỏi đầu phiên mới)
-1. Môn học yêu cầu gì: bắt buộc Jupyter notebook? thuật toán cụ thể? nộp code riêng hay chỉ báo cáo?
-2. Có **tải lại dữ liệu savani.vn hôm nay** không? Trừ với bản 31/10 → số bán trong ~6 tuần, mọi áo cùng khoảng thời gian (nhãn tốt hơn `sold_per_day`). Nếu có: thêm bước M1b, lưu bản mới thành file khác, không ghi đè bản cũ.
-3. Ngưỡng "bán chạy": top 25% (đề xuất) hay trên trung vị (50%)?
-4. Người dùng tự viết code (trợ lý gợi ý hàm) hay trợ lý viết luôn?
+## 4. Người dùng đã chốt (12/12/2026)
+1. Môn học không bắt buộc gì → file `.py` thường, không notebook, thuật toán tự chọn.
+2. **Có tải lại** dữ liệu savani.vn (12/12) → bước M1b, lưu `Cloth/savani-ao-nam/savani-products-2026-12-12.json` (không ghi đè bản 31/10).
+3. Ngưỡng "bán chạy" = **top 25%**.
+4. Trợ lý viết code; người dùng muốn làm hết M0–M6 trong một lần.
 
 ## 5. Hạn chế (ghi vào báo cáo)
 - Chỉ 226 dòng → điểm dao động; dùng kiểm tra chéo, nêu độ lệch chuẩn.

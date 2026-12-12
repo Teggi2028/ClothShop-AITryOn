@@ -1,0 +1,236 @@
+{
+  "trainedAt": "2026-12-12T05:03:54+00:00",
+  "rows": 226,
+  "positives": 57,
+  "label": "top 25% số bán mỗi ngày (bản savani.vn 31/10/2026)",
+  "cv": "RepeatedStratifiedKFold 5×5, GridSearchCV lồng bên trong",
+  "models": {
+    "Dummy": {
+      "f1": {
+        "mean": 0.221,
+        "std": 0.111
+      },
+      "roc_auc": {
+        "mean": 0.499,
+        "std": 0.067
+      },
+      "accuracy": {
+        "mean": 0.648,
+        "std": 0.054
+      },
+      "precision": {
+        "mean": 0.249,
+        "std": 0.123
+      },
+      "recall": {
+        "mean": 0.199,
+        "std": 0.101
+      }
+    },
+    "LogisticRegression": {
+      "f1": {
+        "mean": 0.631,
+        "std": 0.092
+      },
+      "roc_auc": {
+        "mean": 0.833,
+        "std": 0.069
+      },
+      "accuracy": {
+        "mean": 0.775,
+        "std": 0.053
+      },
+      "precision": {
+        "mean": 0.543,
+        "std": 0.092
+      },
+      "recall": {
+        "mean": 0.77,
+        "std": 0.14
+      }
+    },
+    "DecisionTree": {
+      "f1": {
+        "mean": 0.623,
+        "std": 0.112
+      },
+      "roc_auc": {
+        "mean": 0.817,
+        "std": 0.088
+      },
+      "accuracy": {
+        "mean": 0.764,
+        "std": 0.072
+      },
+      "precision": {
+        "mean": 0.532,
+        "std": 0.104
+      },
+      "recall": {
+        "mean": 0.781,
+        "std": 0.179
+      }
+    },
+    "RandomForest": {
+      "f1": {
+        "mean": 0.662,
+        "std": 0.087
+      },
+      "roc_auc": {
+        "mean": 0.876,
+        "std": 0.063
+      },
+      "accuracy": {
+        "mean": 0.8,
+        "std": 0.054
+      },
+      "precision": {
+        "mean": 0.586,
+        "std": 0.097
+      },
+      "recall": {
+        "mean": 0.775,
+        "std": 0.122
+      }
+    }
+  },
+  "best": "RandomForest",
+  "bestParams": {
+    "max_depth": null,
+    "min_samples_leaf": 2
+  },
+  "outOfFold": {
+    "f1": 0.672,
+    "roc_auc": 0.869,
+    "accuracy": 0.805
+  },
+  "confusionMatrix": [
+    [
+      137,
+      32
+    ],
+    [
+      12,
+      45
+    ]
+  ],
+  "experiments": {
+    "+stock": {
+      "f1": {
+        "mean": 0.657,
+        "std": 0.096
+      },
+      "roc_auc": {
+        "mean": 0.874,
+        "std": 0.062
+      },
+      "accuracy": {
+        "mean": 0.798,
+        "std": 0.059
+      },
+      "precision": {
+        "mean": 0.584,
+        "std": 0.104
+      },
+      "recall": {
+        "mean": 0.763,
+        "std": 0.121
+      }
+    },
+    "+days_listed": {
+      "f1": {
+        "mean": 0.686,
+        "std": 0.103
+      },
+      "roc_auc": {
+        "mean": 0.889,
+        "std": 0.056
+      },
+      "accuracy": {
+        "mean": 0.814,
+        "std": 0.064
+      },
+      "precision": {
+        "mean": 0.609,
+        "std": 0.113
+      },
+      "recall": {
+        "mean": 0.8,
+        "std": 0.128
+      }
+    }
+  },
+  "futureCheck": {
+    "n": 114,
+    "spearman": 0.572,
+    "median_sold_6w_predicted": 10.0,
+    "median_sold_6w_other": 2.0
+  },
+  "importance": [
+    {
+      "feature": "price",
+      "label": "Giá bán",
+      "value": 0.0715
+    },
+    {
+      "feature": "category",
+      "label": "Loại áo",
+      "value": 0.0312
+    },
+    {
+      "feature": "n_colors",
+      "label": "Số màu",
+      "value": 0.0217
+    },
+    {
+      "feature": "discount_pct",
+      "label": "% giảm giá",
+      "value": 0.0168
+    },
+    {
+      "feature": "polyester_pct",
+      "label": "% Polyester",
+      "value": 0.0088
+    },
+    {
+      "feature": "is_new",
+      "label": "Hàng mới",
+      "value": 0.008
+    },
+    {
+      "feature": "cotton_pct",
+      "label": "% Cotton",
+      "value": 0.007
+    },
+    {
+      "feature": "spandex_pct",
+      "label": "% Spandex (co giãn)",
+      "value": 0.0058
+    },
+    {
+      "feature": "viscose_pct",
+      "label": "% Viscose",
+      "value": 0.0037
+    },
+    {
+      "feature": "sleeve",
+      "label": "Tay áo",
+      "value": 0.0019
+    },
+    {
+      "feature": "n_sizes",
+      "label": "Số size",
+      "value": 0.0018
+    },
+    {
+      "feature": "modal_pct",
+      "label": "% Modal",
+      "value": -0.0021
+    },
+    {
+      "feature": "fit",
+      "label": "Form áo",
+      "value": -0.0022
+    }
+  ]
+}

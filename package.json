@@ -14,6 +14,7 @@
     "admin:create": "tsx scripts/create-admin.ts",
     "db:setup": "prisma db push && prisma db seed",
     "db:studio": "prisma studio",
+    "ml:train": "ml/.venv/bin/python ml/prepare.py && ml/.venv/bin/python ml/explore.py && ml/.venv/bin/python ml/train.py && ml/.venv/bin/python ml/predict.py",
     "postinstall": "prisma generate"
   },
   "dependencies": {
