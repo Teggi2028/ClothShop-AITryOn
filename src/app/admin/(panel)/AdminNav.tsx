@@ -1,6 +1,6 @@
 "use client";
 
-import { LayoutDashboard, ReceiptText, Shirt, TicketPercent } from "lucide-react";
+import { LayoutDashboard, ReceiptText, Shirt, TicketPercent, TrendingUp } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
@@ -11,6 +11,7 @@ const ITEMS = [
   { href: "/admin/orders", label: "Đơn hàng", icon: ReceiptText },
   { href: "/admin/products", label: "Sản phẩm", icon: Shirt },
   { href: "/admin/vouchers", label: "Mã giảm giá", icon: TicketPercent },
+  { href: "/admin/predictions", label: "Dự đoán", icon: TrendingUp },
 ] as const;
 
 export type NavHref = (typeof ITEMS)[number]["href"];
@@ -29,8 +30,8 @@ export function AdminNavLinks({ pathname, badges = {} }: { pathname?: string; ba
   const isActive = (href: string) => !!pathname && (href === "/admin" ? pathname === href : pathname.startsWith(href));
 
   return (
-    // Điện thoại: 4 ô đều nhau (icon trên, chữ nhỏ dưới). Màn hình lớn: danh sách dọc (icon trái, chữ phải).
-    <nav className="grid grid-cols-4 gap-1 lg:flex lg:flex-col">
+    // Điện thoại: 5 ô đều nhau (icon trên, chữ nhỏ dưới). Màn hình lớn: danh sách dọc (icon trái, chữ phải).
+    <nav className="grid grid-cols-5 gap-1 lg:flex lg:flex-col">
       {ITEMS.map(({ href, label, icon: Icon }) => (
         <Link
           key={href}

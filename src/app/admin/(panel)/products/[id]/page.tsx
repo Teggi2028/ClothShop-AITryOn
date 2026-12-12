@@ -1,8 +1,9 @@
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft, ExternalLink, TrendingUp } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { getPrediction } from "@/lib/admin/predictions";
 import { getAdminCategories, getAdminProduct } from "@/lib/admin/products";
 import { requireAdmin } from "@/lib/admin/session";
 import { productSku } from "@/lib/format";
@@ -43,6 +44,7 @@ async function ProductEditor({ params }: Pick<PageProps<"/admin/products/[id]">,
               {product.active ? "Đang bán" : "Đã ẩn"}
             </span>
           </p>
+          <PredictionLine slug={product.slug} />
         </div>
         {product.active && (
           <Link
@@ -80,5 +82,25 @@ async function ProductEditor({ params }: Pick<PageProps<"/admin/products/[id]">,
         colors={product.colors.map((c) => ({ id: c.id, name: c.name, family: c.family, hex: c.hex, image: c.image }))}
       />
     </>
+  );
+}
+
+/** Dòng nhỏ dưới tên áo: khả năng bán chạy do mô hình học máy đoán (xem /admin/predictions) */
+function PredictionLine({ slug }: { slug: string }) {
+  const p = getPrediction(slug);
+  return (
+    <Link href="/admin/predictions" className="mt-1 flex items-center gap-1.5 text-sm text-muted hover:text-ink">
+      <TrendingUp size={15} />
+      {p ? (
+        <>
+          Khả năng bán chạy:{" "}
+          <span className={`font-bold ${p.predicted ? "text-sale" : "text-ink"}`}>{Math.round(p.probability * 100)}%</span>
+        </>
+      ) : (
+        <span>
+          Chưa dự đoán — chạy <code className="text-xs">npm run ml:train</code>
+        </span>
+      )}
+    </Link>
   );
 }

@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Môi trường ảo Python của phần học máy (thư viện bên ngoài)
+    "ml/.venv/**",
   ]),
 ]);
 
