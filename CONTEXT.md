@@ -146,4 +146,4 @@ Cập nhật sản phẩm: `npm run import:savani && npm run db:seed`.
    - Web: `src/lib/admin/predictions.ts` đọc `src/data/ml-predictions.json`; `/admin/predictions`; menu "Dự đoán" (điện thoại 5 ô); dòng "Khả năng bán chạy" ở trang sửa áo. Áo admin thêm → chạy lại `ml/predict.py`.
    - **Bẫy:** mạng tới PyPI rất chậm (~30 KB/s, cài mất ~40 phút); ESLint quét cả `ml/.venv` → đã thêm vào `globalIgnores`; scikit-learn 1.10 bỏ `C` của LogisticRegression → dùng `alpha = 1/C`; RandomForest `n_jobs=-1` lồng trong `cross_validate(n_jobs=-1)` làm treo máy → để `n_jobs=1`.
    - Đã xem trên trình duyệt (1366 + 375 px): 3 ô số, biểu đồ yếu tố, bảng + lọc (Đoán sai = 44 = 32 + 12 khớp ma trận nhầm lẫn), chia trang, dòng % ở trang sửa áo; không tràn ngang. Admin tạm đã xoá.
-   - **Chưa làm:** `npm run build` (lúc làm, `npm run dev` của người dùng đang chạy).
+   - `npm run lint` + `npm run build` qua (12/12); `/admin/predictions` là trang Partial Prerender.
