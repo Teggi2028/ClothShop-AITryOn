@@ -1,6 +1,6 @@
 # CONTEXT — Ghi chú để làm tiếp ở phiên sau
 
-> Cập nhật: 24/11/2026. Đọc file này đầu tiên khi bắt đầu phiên làm việc mới.
+> Cập nhật: 12/12/2026. Đọc file này đầu tiên khi bắt đầu phiên làm việc mới.
 > Tài liệu liên quan: [PLAN.md](PLAN.md) (lộ trình), [BRAND.md](BRAND.md) (giao diện), [README.md](README.md) (cách chạy).
 
 ## 1. Người dùng & cách làm việc
@@ -80,9 +80,9 @@ Cập nhật sản phẩm: `npm run import:savani && npm run db:seed`.
 ## 5. Việc tiếp theo (theo thứ tự)
 1. ~~(31/10) giữ IDM-VTON miễn phí + HF_TOKEN~~ → **24/11: đã chuyển sang Gemini trả phí** (xem mục 4). Còn lại: thử camera thật (ngồi gần laptop) ở `/try-on` và xem tiền còn lại ở AI Studio → Billing.
 1b. ~~Test lại camera đứng xa ~1,5 m~~ — không còn cần với Gemini.
-2. Xin ảnh **toàn thân áo, chính diện, nền trắng** → dùng làm ảnh gửi cho AI (kết quả giống áo thật hơn hình minh hoạ).
+2. ~~Xin ảnh toàn thân áo, chính diện, nền trắng~~ — **xong 31/10**: 624 ảnh toàn thân 800×1038 nền trắng (mục 3), cửa hàng và phòng thử AI đều dùng ảnh này.
 3. ~~(Tuỳ chọn) HF_TOKEN~~ — không còn dùng.
-4. **Đang làm (chốt 14/11):** Gợi ý áo theo dáng người — PLAN.md Giai đoạn 6c + mục 12. Đã xong B0–B5 (14/11): cột `Product.fit`; `src/features/stylist/`: `body-shape.ts` (tỉ lệ vai/eo → dáng), `skin-tone.ts` (vùng má → ITA° → tông da), `rules.ts` + `recommend.ts` (chấm điểm, top 8 + lý do), `StylistPanel.tsx` (tab "Gợi ý cho bạn" ở phòng thử); xem số đo ở `/try-on?debug=1`. B6: đã có trang hiệu chỉnh `/try-on/calibrate` (thả nhiều ảnh, gắn nhãn, ngưỡng đề xuất, CSV); **còn chờ người dùng gom 15–20 ảnh thật** (đủ 3 dáng, 3 tông da) rồi chỉnh `SHAPE_THRESHOLDS` / `ITA_THRESHOLDS`. Chưa commit B0–B6. **Lưu ý:** dự án không dùng prettier — đừng chạy `prettier --write` lên file cũ (định dạng lại cả file).
+4. **Đang làm (chốt 14/11):** Gợi ý áo theo dáng người — PLAN.md Giai đoạn 6c + mục 12. Đã xong B0–B5 (14/11): cột `Product.fit`; `src/features/stylist/`: `body-shape.ts` (tỉ lệ vai/eo → dáng), `skin-tone.ts` (vùng má → ITA° → tông da), `rules.ts` + `recommend.ts` (chấm điểm, top 8 + lý do), `StylistPanel.tsx` (tab "Gợi ý cho bạn" ở phòng thử); xem số đo ở `/try-on?debug=1`. B6: đã có trang hiệu chỉnh `/try-on/calibrate` (thả nhiều ảnh, gắn nhãn, ngưỡng đề xuất, CSV); **còn chờ người dùng gom 15–20 ảnh thật** (đủ 3 dáng, 3 tông da) rồi chỉnh `SHAPE_THRESHOLDS` / `ITA_THRESHOLDS`. Đã commit B0–B6. **Lưu ý:** dự án không dùng prettier — đừng chạy `prettier --write` lên file cũ (định dạng lại cả file).
 5. **Đang làm (chốt 24/11): trang quản trị `/admin`** — PLAN.md Giai đoạn 7 (A0–A7). Người dùng chọn: tài khoản admin trong DB, làm đủ A1–A7, trợ lý viết code; giao diện cùng phong cách web, **ít chữ, nhìn là hiểu**.
    - **Xong A0 + A1 (24/11):**
      - Trang cửa hàng chuyển vào route group `src/app/(shop)/` (layout riêng có Header/Footer; URL không đổi). Layout gốc chỉ còn `<html><body>`; `not-found.tsx` tự thêm Header/Footer. Admin ở `src/app/admin/` có khung riêng.
@@ -120,4 +120,22 @@ Cập nhật sản phẩm: `npm run import:savani && npm run db:seed`.
      - Gộp code dùng chung: `ActiveToggle` chuyển lên `admin/(panel)/` (nhận server action đã `.bind(id)`), `Field`/`Switch` vào `ui.tsx`, `money` (đọc ô tiền) vào `src/lib/admin/money.ts`. Bỏ `ComingSoon` (không còn mục "Sắp có").
      - **Sửa lỗi A1:** `getCurrentAdmin()` gọi `await connection()` trước khi so hạn phiên bằng `new Date()` — thiếu nó, Next 16 có lúc báo "encountered the unstable value `new Date()` while prerendering" khi tải trước trang admin.
      - Đã test (admin tạm + đơn thử, đã xoá hết, 4 mã trở về như ban đầu): báo lỗi form, mã trùng; tạo mã riêng → không hiện trên web; tắt mã → trang chủ + Header đổi ngay; trang đặt hàng: mã tắt / chưa đủ điều kiện / admin tắt mã đúng lúc khách bấm đặt → báo lỗi + bỏ giảm; đặt đơn với mã riêng → đúng tiền, admin đếm "1 đơn", không cho xoá; xoá mã chưa dùng; công tắc Sản phẩm vẫn chạy. Lint + build qua.
-   - **Tiếp theo:** Giai đoạn 8 (kiểm tra nhiều trình duyệt, tối ưu ảnh, DB online, deploy) — xem PLAN.md. Hoặc làm B6 (hiệu chỉnh ngưỡng dáng người) khi có ảnh. **Chưa commit A0–A7.**
+   - Đã commit A0–A7 (`1d63e9b`).
+6. **Giai đoạn 8 — kiểm tra + tối ưu (12/12/2026, xong phần trên máy).** Deploy để sau (ảnh Savani chỉ dùng cho đồ án, chưa đưa web công khai).
+   - **Ảnh:** bỏ `unoptimized` ở cả 13 chỗ dùng `next/image` (10 file) → Next tự nén sang WebP đúng cỡ khung (`/_next/image?url=…&w=384`). Mỗi ảnh có `sizes` theo khung hiển thị (thẻ áo: `(min-width: 1280px) 290px, (min-width: 768px) 33vw, 50vw`; ảnh lớn trang áo: `620px` / `100vw`; ảnh nhỏ: `44–96px`). Ảnh đầu banner trang chủ + ảnh lớn trang áo có `preload` (Next 16 bỏ `priority`, thay bằng `preload`). Ảnh blob của phòng thử dùng `<img>` thường nên không đổi.
+   - `next.config.ts` → `images.localPatterns` chỉ cho tối ưu `/products/**` và `/uploads/products/**` (không query string), `minimumCacheTTL` 31 ngày. Ảnh admin tải lên (route `/uploads/products/[file]`) đã thử: 24 KB JPEG → 4 KB WebP; tên lạ bị chặn 400/404.
+   - **Kết quả đo** (bản production, 1366×768, trình duyệt Chromium có sẵn trong app; dung lượng thực tải về khi mở trang lần đầu, chưa cuộn):
+
+     | Trang | Ảnh trước → sau | Tổng tải trước → sau | LCP localhost trước → sau |
+     |---|---|---|---|
+     | Trang chủ | 789 KB → 156 KB (−80%) | ~1 039 KB → ~410 KB (−61%) | 316–472 ms → 180–216 ms |
+     | `/shop` | 1 107 KB → 173 KB (−84%) | ~1 381 KB → ~461 KB (−67%) | 416–688 ms → 520–636 ms |
+     | Trang áo | 325 KB → 62 KB (−81%) | ~594 KB → ~318 KB (−46%) | ~430 ms → 440–472 ms |
+
+     JS ~150–160 KB/trang (không đổi). LCP đo trên localhost không giới hạn mạng nên gần như không đổi — con số chính là dung lượng (mạng 4G chậm sẽ thấy rõ). **Chưa có điểm Lighthouse:** máy chưa có Chrome/Chromium (chờ người dùng đồng ý cài, vd Flatpak `org.chromium.Chromium`).
+   - **MediaPipe** (163 KB) chỉ nằm trong chunk của `/try-on` và `/try-on/calibrate` — đã kiểm tra trong `.next`.
+   - **Luồng đã đi lại trên bản production:** trang chủ → `/shop` (lọc danh mục + màu, tìm, chia trang, `page=999` về trang cuối) → trang áo (đổi màu, size, số lượng) → giỏ → đặt hàng với `AURA50K` → trang thành công; admin: tổng quan, đơn hàng + chi tiết, sản phẩm + sửa, mã giảm giá. Không có lỗi server. Admin tạm + đơn thử đã xoá.
+   - **Đã sửa:** (1) tìm kiếm so cả **tên màu** ("sơ mi trắng" trước ra 0 kết quả); (2) giỏ hàng hỏi server (`cart/actions.ts` → `findUnavailableItems`) và đánh dấu **"Ngừng bán"** món admin đã ẩn / màu, size đã xoá, khoá nút đặt hàng tới khi xoá món đó (trước: giỏ hiện bình thường, tới lúc đặt mới báo lỗi chung); (3) **điện thoại:** thanh chữ trên cùng còn 1 dòng, header không dính dưới 768px, thêm ô tìm kiếm (trước không có) + hàng danh mục cuộn ngang dưới 1024px; `/shop` bộ lọc thành hàng "viên" cuộn ngang, ẩn thẻ voucher → áo đầu tiên từ 1 509px lên 674px.
+   - **Cỡ màn hình:** 1920, 1366×768, 768 (tablet), 375 (điện thoại) — script đo phần tử tràn ngang, chữ đè chữ, nút bị che trên 12 trang: không còn lỗi. Bẫy đã gặp: hàng cuộn ngang trong lưới làm cột phình ra → cần `grid-cols-1` + `min-w-0`.
+   - Ghi nhận, chưa sửa: trang admin với id lạ dùng chung trang 404 của cửa hàng (có header cửa hàng); trang áo bị ẩn trả nội dung 404 với mã 200 (đã biết từ A4).
+   - **Tiếp theo:** đo Lighthouse khi có Chromium; thử trên Firefox/Edge thật; DB online + deploy (để sau). Hoặc B6 khi có ảnh.

@@ -66,7 +66,7 @@ async function Dashboard() {
                   <Link href={`/admin/products/${p.id}`} className="flex items-center gap-3 py-2 hover:text-accent">
                     <span className="w-4 text-center text-sm font-extrabold text-subtle">{i + 1}</span>
                     <span className={`relative size-11 shrink-0 overflow-hidden rounded bg-surface ${p.active ? "" : "opacity-50"}`}>
-                      {p.image && <Image src={p.image} alt="" fill unoptimized className="object-cover" />}
+                      {p.image && <Image src={p.image} alt="" fill sizes="44px" className="object-cover" />}
                     </span>
                     {/* Savani có nhiều áo trùng tên → thêm mã SP để phân biệt */}
                     <span className="min-w-0 flex-1">

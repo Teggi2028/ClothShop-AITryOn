@@ -41,7 +41,7 @@ export function ColorManager({
         {colors.map((c, i) => (
           <li key={c.id} className={busyId === c.id ? "opacity-50" : ""}>
             <div className="group relative aspect-[37/48] overflow-hidden rounded border border-line bg-surface">
-              <Image src={c.image} alt={c.name} fill unoptimized className="object-cover" />
+              <Image src={c.image} alt={c.name} fill sizes="(min-width: 1024px) 160px, (min-width: 640px) 25vw, 50vw" className="object-cover" />
               {i === 0 && (
                 <span className="absolute top-1.5 left-1.5 rounded bg-ink px-1.5 py-0.5 text-[10px] font-bold text-white">Ảnh chính</span>
               )}

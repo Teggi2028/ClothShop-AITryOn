@@ -72,8 +72,9 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
     <div className="container-shop">
       <Breadcrumb items={current ? [{ label: "Áo nam", href: "/shop" }, { label: current.name }] : [{ label: "Áo nam" }]} />
 
+      {/* Điện thoại: ẩn thẻ voucher để thấy áo sớm hơn (mã vẫn có ở trang chủ, trang áo, trang đặt hàng) */}
       {vouchers.length > 0 && (
-        <div className="mt-6">
+        <div className="mt-6 hidden sm:block">
           <VoucherCards vouchers={vouchers} />
         </div>
       )}
@@ -86,9 +87,10 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
         />
       </div>
 
-      <div className="mt-6 grid gap-10 lg:grid-cols-[220px_1fr]">
+      <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-[220px_1fr]">
         {/* ===== Bộ lọc ===== */}
-        <aside className="space-y-8 text-sm">
+        {/* Điện thoại / tablet: mỗi lựa chọn là một "viên" xếp ngang cho gọn; từ 1024px thành cột bên trái */}
+        <aside className="min-w-0 space-y-5 text-sm lg:space-y-8">
           {hasFilter && (
             <Link href={query.q ? `/shop?q=${encodeURIComponent(query.q)}` : "/shop"} className="flex items-center gap-1 text-sale hover:underline">
               <X size={14} /> Xoá bộ lọc
@@ -97,12 +99,12 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
 
           <div>
             <h2 className="font-bold uppercase">Danh mục</h2>
-            <ul className="mt-3 space-y-2">
+            <ul className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] lg:mx-0 lg:block lg:space-y-2 lg:overflow-visible lg:px-0">
               {categories.map((c) => {
                 const active = c.slug === query.category;
                 return (
-                  <li key={c.id}>
-                    <Link href={href({ category: active ? undefined : c.slug })} className="flex items-center gap-2 hover:text-accent">
+                  <li key={c.id} className="shrink-0">
+                    <Link href={href({ category: active ? undefined : c.slug })} className="flex items-center gap-2 hover:text-accent max-lg:rounded-full max-lg:border max-lg:border-line max-lg:px-3 max-lg:py-1.5 max-lg:whitespace-nowrap">
                       <span className={`grid size-4 place-items-center rounded-sm border ${active ? "border-ink bg-ink text-white" : "border-subtle"}`}>
                         {active && <Check size={12} strokeWidth={3} />}
                       </span>
@@ -116,12 +118,12 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
 
           <div>
             <h2 className="font-bold uppercase">Màu sắc</h2>
-            <ul className="mt-3 space-y-2">
+            <ul className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] lg:mx-0 lg:block lg:space-y-2 lg:overflow-visible lg:px-0">
               {colorOptions.map((c) => {
                 const active = colors.includes(c.key);
                 return (
-                  <li key={c.key}>
-                    <Link href={toggleColor(c.key)} className={`flex items-center gap-2 hover:text-accent ${active ? "font-bold" : ""}`}>
+                  <li key={c.key} className="shrink-0">
+                    <Link href={toggleColor(c.key)} className={`flex items-center gap-2 hover:text-accent max-lg:rounded-full max-lg:border max-lg:border-line max-lg:px-3 max-lg:py-1.5 max-lg:whitespace-nowrap ${active ? "font-bold" : ""}`}>
                       <span className={`size-4 rounded-full border ${active ? "ring-2 ring-ink ring-offset-1" : "border-line"}`} style={{ background: c.hex }} />
                       {c.name}
                     </Link>
@@ -133,12 +135,12 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
 
           <div>
             <h2 className="font-bold uppercase">Khoảng giá</h2>
-            <ul className="mt-3 space-y-2">
+            <ul className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] lg:mx-0 lg:block lg:space-y-2 lg:overflow-visible lg:px-0">
               {Object.entries(PRICE_RANGES).map(([key, r]) => {
                 const active = key === price;
                 return (
-                  <li key={key}>
-                    <Link href={href({ price: active ? undefined : key })} className="flex items-center gap-2 hover:text-accent">
+                  <li key={key} className="shrink-0">
+                    <Link href={href({ price: active ? undefined : key })} className="flex items-center gap-2 hover:text-accent max-lg:rounded-full max-lg:border max-lg:border-line max-lg:px-3 max-lg:py-1.5 max-lg:whitespace-nowrap">
                       <span className={`grid size-4 place-items-center rounded-full border ${active ? "border-ink" : "border-subtle"}`}>
                         {active && <span className="size-2 rounded-full bg-ink" />}
                       </span>

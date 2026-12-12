@@ -91,11 +91,11 @@ export async function getProducts(filters: ProductFilters = {}) {
     orderBy: [sort.orderBy, { id: "desc" }],
   });
 
-  // Tìm theo tên (không phân biệt hoa thường, có dấu hay không dấu)
+  // Tìm theo tên áo, danh mục và tên màu ("sơ mi trắng") — không phân biệt hoa thường, có dấu hay không dấu
   if (filters.q) {
     const words = normalize(filters.q).split(/\s+/).filter(Boolean);
     return products.filter((p) => {
-      const name = normalize(`${p.name} ${p.category.name}`);
+      const name = normalize(`${p.name} ${p.category.name} ${p.colors.map((c) => c.name).join(" ")}`);
       return words.every((w) => name.includes(w));
     });
   }

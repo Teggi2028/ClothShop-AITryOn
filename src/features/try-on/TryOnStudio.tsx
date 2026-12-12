@@ -670,7 +670,7 @@ export function TryOnStudio({
                   aria-label={p.name}
                   aria-pressed={p.slug === product.slug}
                 >
-                  <Image src={thumb.image} alt="" fill unoptimized className="object-cover" />
+                  <Image src={thumb.image} alt="" fill sizes="(min-width: 1024px) 90px, 25vw" className="object-cover" />
                 </button>
               );
             })}

@@ -172,7 +172,7 @@ export function CheckoutForm() {
             {items.map((i) => (
               <li key={i.key} className="flex gap-3 text-sm">
                 <span className="relative block aspect-[37/48] w-12 shrink-0 overflow-hidden bg-surface">
-                  <Image src={i.image} alt="" fill unoptimized className={i.image.endsWith(".svg") ? "object-contain p-1" : "object-cover"} />
+                  <Image src={i.image} alt="" fill sizes="48px" className={i.image.endsWith(".svg") ? "object-contain p-1" : "object-cover"} />
                 </span>
                 <span className="flex-1">
                   {i.name}

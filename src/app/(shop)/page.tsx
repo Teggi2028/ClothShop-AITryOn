@@ -66,7 +66,8 @@ export default async function HomePage() {
         <div className="grid grid-cols-3 gap-2 p-4 lg:p-6">
           {heroPhotos.map((p, i) => (
             <div key={p.src} className={`relative overflow-hidden rounded-md bg-white ${i === 1 ? "mt-8" : "mb-8"}`}>
-              <Image src={p.src} alt={p.alt} fill unoptimized priority className="object-cover" />
+              {/* Ảnh đầu là LCP trên laptop → tải trước; 2 ảnh còn lại tải ngay (không lazy) */}
+              <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1024px) 220px, 33vw" preload={i === 0} loading={i === 0 ? undefined : "eager"} className="object-cover" />
             </div>
           ))}
         </div>
@@ -107,7 +108,7 @@ export default async function HomePage() {
                       src={color.image}
                       alt=""
                       fill
-                      unoptimized
+                      sizes="(min-width: 1024px) 230px, (min-width: 640px) 33vw, 50vw"
                       className="object-cover transition duration-500 group-hover:scale-105"
                     />
                   )}

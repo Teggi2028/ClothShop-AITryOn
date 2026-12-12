@@ -64,7 +64,7 @@ export function ProductPurchase({ product, vouchers }: { product: PurchaseProduc
       {/* ===== Ảnh ===== */}
       <div>
         <div className="relative aspect-[37/48] overflow-hidden bg-surface">
-          <Image src={color.image} alt={`${product.name} — ${color.name}`} fill unoptimized priority className="object-cover" />
+          <Image src={color.image} alt={`${product.name} — ${color.name}`} fill sizes="(min-width: 1024px) 620px, 100vw" preload className="object-cover" />
         </div>
         {product.source && (
           <p className="mt-2 text-xs text-subtle">
@@ -114,7 +114,7 @@ export function ProductPurchase({ product, vouchers }: { product: PurchaseProduc
                 aria-label={c.name}
                 aria-pressed={c.key === color.key}
               >
-                <Image src={c.image} alt="" fill unoptimized className="object-cover" />
+                <Image src={c.image} alt="" fill sizes="44px" className="object-cover" />
               </button>
             ))}
           </div>

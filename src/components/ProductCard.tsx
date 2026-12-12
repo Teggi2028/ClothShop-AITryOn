@@ -5,6 +5,9 @@ import { BRAND } from "@/lib/brand";
 import { discountPercent, formatPrice } from "@/lib/format";
 import type { ProductWithColors } from "@/lib/products";
 
+// Lưới thẻ: 2 cột (điện thoại) → 3 cột (từ 768px) → 4 cột (khung 1240px, mỗi thẻ ~290px)
+const CARD_SIZES = "(min-width: 1280px) 290px, (min-width: 768px) 33vw, 50vw";
+
 export function ProductCard({ product }: { product: ProductWithColors }) {
   const first = product.colors[0];
   // Ảnh chính: màu đầu tiên; rê chuột: màu thứ 2 (nếu có)
@@ -18,11 +21,11 @@ export function ProductCard({ product }: { product: ProductWithColors }) {
           src={first.image}
           alt={`${product.name} — ${first.name}`}
           fill
-          unoptimized
+          sizes={CARD_SIZES}
           className={`object-cover transition duration-500 ${hover ? "group-hover:opacity-0" : ""}`}
         />
         {hover && (
-          <Image src={hover} alt="" fill unoptimized className="object-cover opacity-0 transition duration-500 group-hover:opacity-100" />
+          <Image src={hover} alt="" fill sizes={CARD_SIZES} className="object-cover opacity-0 transition duration-500 group-hover:opacity-100" />
         )}
         <div className="absolute top-2 left-2 flex flex-col items-start gap-1">
           {product.isNew && <span className="badge-new">🔥 Hàng mới về</span>}

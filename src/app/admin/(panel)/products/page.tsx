@@ -130,7 +130,7 @@ async function ProductsView({ searchParams }: Pick<PageProps<"/admin/products">,
                     <td className="p-0">
                       <Link href={href} className="flex items-center gap-3 px-4 py-2.5">
                         <span className={`relative size-12 shrink-0 overflow-hidden rounded bg-surface ${p.active ? "" : "opacity-50"}`}>
-                          {p.colors[0] && <Image src={p.colors[0].image} alt="" fill unoptimized className="object-cover" />}
+                          {p.colors[0] && <Image src={p.colors[0].image} alt="" fill sizes="48px" className="object-cover" />}
                         </span>
                         <span className="min-w-0">
                           <span className="line-clamp-1 font-semibold">{p.name}</span>

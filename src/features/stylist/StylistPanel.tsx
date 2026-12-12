@@ -277,7 +277,7 @@ function SuggestionGrid({
               aria-label={`Chọn ${product.name} — ${color.name}`}
               aria-pressed={selected}
             >
-              <Image src={color.image} alt="" fill unoptimized className="object-cover" />
+              <Image src={color.image} alt="" fill sizes="(min-width: 1024px) 170px, 50vw" className="object-cover" />
             </button>
             <button onClick={select} className="mt-2 line-clamp-2 text-left text-xs leading-snug font-bold hover:text-accent">
               {product.name}

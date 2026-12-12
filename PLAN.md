@@ -200,7 +200,7 @@ ClothShop-AITryOn/
 - [x] Đổi giao diện sang phong cách bán lẻ (header tìm kiếm, voucher, bộ lọc màu/giá, trang chi tiết kiểu khuyến mãi)
 - [x] Mã giảm giá AURA30K/50K/100K/200K (kiểm tra ở cả trình duyệt và server)
 - [x] Ảnh thật cho 6 sản phẩm (`public/products/`)
-- [ ] Nhận ảnh **toàn thân áo chính diện**, tách nền, cắt thành thân áo / tay áo theo quy ước mục 4.3 để phòng thử dùng ảnh thật
+- [x] Nhận ảnh **toàn thân áo chính diện** — 31/10: 624 ảnh 800×1038 nền trắng từ savani.vn; cửa hàng và phòng thử AI (Gemini) dùng thẳng ảnh này, không cần cắt thân/tay áo nữa (AR đã bỏ)
 
 ### Giai đoạn 6c — Gợi ý áo theo dáng người (AI Stylist) (≈ 8–10 buổi) — thiết kế ở mục 12
 - [x] **B0. Sửa lỗi nhỏ phòng thử:** `GARMENT_DESCRIPTIONS` còn khoá `ao-len` (danh mục đã đổi thành `ao-ni`) → áo nỉ đang gửi mô tả chung "a men's top"; khung báo "ảnh chưa đạt" và báo lỗi camera hiện chồng lên nhau
@@ -240,8 +240,12 @@ Bỏ mục cũ "công cụ đặt điểm neo vai" (AR đã bỏ từ 31/10).
   trang đặt hàng đọc từ DB (+ mã riêng không hiện trên web, xoá mã chưa ai dùng)
 
 ### Giai đoạn 8 — Hoàn thiện & Đưa lên mạng (≈ 2 buổi)
-- [ ] Kiểm tra trên nhiều laptop / trình duyệt (Chrome, Edge, Firefox)
-- [ ] Tối ưu ảnh (`next/image`), điểm Lighthouse
+- [x] Kiểm tra bản production (`npm run build` + `web-prod` cổng 3005): luồng mua hàng có mã giảm giá, trang admin, trường hợp lạ (áo đã ẩn trong giỏ, đường dẫn không tồn tại) — 12/12, xem CONTEXT.md mục 5.6
+- [x] Cỡ màn hình 1920 / 1366×768 / tablet / điện thoại: sửa header + bộ lọc trên điện thoại (12/12)
+- [ ] Thử trên Firefox / Edge thật *(12/12 mới thử bằng Chromium trong app)*
+- [x] Tối ưu ảnh (`next/image`: bỏ `unoptimized`, `sizes`, `preload`; `images.localPatterns`) — ảnh giảm ~80%, bảng số liệu trong CONTEXT.md
+- [x] MediaPipe chỉ tải ở `/try-on` (đã kiểm tra chunk)
+- [ ] Điểm Lighthouse *(chờ cài Chromium/Chrome — máy chỉ có Firefox)*
 - [ ] Chuyển DB sang dịch vụ online (vd: Postgres trên Neon/Supabase) — SQLite không dùng được trên Vercel
 - [ ] Deploy lên Vercel, gắn tên miền (nếu có)
 
