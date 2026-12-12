@@ -55,3 +55,8 @@ next-env.d.ts
 
 # ảnh admin tải lên (trang quản trị) — dữ liệu, không phải mã nguồn
 /uploads/
+
+# học máy: môi trường ảo Python + mô hình đã huấn luyện
+/ml/.venv/
+/ml/model.joblib
+__pycache__/
