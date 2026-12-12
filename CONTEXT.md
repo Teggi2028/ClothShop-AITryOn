@@ -139,7 +139,10 @@ Cập nhật sản phẩm: `npm run import:savani && npm run db:seed`.
    - **Cỡ màn hình:** 1920, 1366×768, 768 (tablet), 375 (điện thoại) — script đo phần tử tràn ngang, chữ đè chữ, nút bị che trên 12 trang: không còn lỗi. Bẫy đã gặp: hàng cuộn ngang trong lưới làm cột phình ra → cần `grid-cols-1` + `min-w-0`.
    - Ghi nhận, chưa sửa: trang admin với id lạ dùng chung trang 404 của cửa hàng (có header cửa hàng); trang áo bị ẩn trả nội dung 404 với mã 200 (đã biết từ A4).
    - **Tiếp theo:** đo Lighthouse khi có Chromium; thử trên Firefox/Edge thật; DB online + deploy (để sau). Hoặc B6 khi có ảnh.
-7. **Giai đoạn 9 — Học máy: dự đoán áo bán chạy (chốt 12/12/2026, chưa bắt đầu code).** Kế hoạch đầy đủ ở [ML-PLAN.md](ML-PLAN.md) (M0–M6).
-   - Dữ liệu thật: `sole_quantity` (số đã bán) trong `Cloth/savani-ao-nam/savani-products.json`; `handle` = `Product.slug` (khớp 226/226).
-   - Python + scikit-learn trong `ml/` (venv, không cần sudo) → xuất `src/data/ml-predictions.json` → trang `/admin/predictions` + nhãn ở trang sửa SP.
-   - **Đầu phiên mới hỏi người dùng 4 câu ở ML-PLAN.md mục 4** (yêu cầu của môn, tải lại dữ liệu Savani, ngưỡng, ai viết code).
+7. **Giai đoạn 9 — Học máy: dự đoán áo bán chạy (12/12/2026, xong M0–M6).** Chi tiết + kết quả: [ml/README.md](ml/README.md); kế hoạch: [ML-PLAN.md](ML-PLAN.md).
+   - Người dùng chốt: không bắt buộc notebook; tải lại dữ liệu savani.vn; nhãn top 25% số bán/ngày; trợ lý viết code.
+   - Bản tải 12/12 (`Cloth/savani-ao-nam/savani-products-2026-12-12.json`, trang gốc thô ở `Cloth/savani-2026-12-12-raw/`): chỉ còn 114/226 áo cũ → người dùng chọn giữ nhãn số bán/ngày trên 226 áo, bản mới chỉ để kiểm tra "6 tuần sau" (Spearman 0,57).
+   - Random Forest: ROC-AUC 0,88 ± 0,06, F1 0,66 (đoán bừa 0,50 / 0,22). Yếu tố mạnh nhất: giá, loại áo, số màu, % giảm giá.
+   - Web: `src/lib/admin/predictions.ts` đọc `src/data/ml-predictions.json`; `/admin/predictions`; menu "Dự đoán" (điện thoại 5 ô); dòng "Khả năng bán chạy" ở trang sửa áo. Áo admin thêm → chạy lại `ml/predict.py`.
+   - **Bẫy:** mạng tới PyPI rất chậm (~30 KB/s, cài mất ~40 phút); ESLint quét cả `ml/.venv` → đã thêm vào `globalIgnores`; scikit-learn 1.10 bỏ `C` của LogisticRegression → dùng `alpha = 1/C`; RandomForest `n_jobs=-1` lồng trong `cross_validate(n_jobs=-1)` làm treo máy → để `n_jobs=1`.
+   - **Chưa làm:** `npm run build` (lúc làm, `npm run dev` của người dùng đang chạy); xem trang bằng trình duyệt ở 1366/375 px.
