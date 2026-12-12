@@ -139,3 +139,7 @@ Cập nhật sản phẩm: `npm run import:savani && npm run db:seed`.
    - **Cỡ màn hình:** 1920, 1366×768, 768 (tablet), 375 (điện thoại) — script đo phần tử tràn ngang, chữ đè chữ, nút bị che trên 12 trang: không còn lỗi. Bẫy đã gặp: hàng cuộn ngang trong lưới làm cột phình ra → cần `grid-cols-1` + `min-w-0`.
    - Ghi nhận, chưa sửa: trang admin với id lạ dùng chung trang 404 của cửa hàng (có header cửa hàng); trang áo bị ẩn trả nội dung 404 với mã 200 (đã biết từ A4).
    - **Tiếp theo:** đo Lighthouse khi có Chromium; thử trên Firefox/Edge thật; DB online + deploy (để sau). Hoặc B6 khi có ảnh.
+7. **Giai đoạn 9 — Học máy: dự đoán áo bán chạy (chốt 12/12/2026, chưa bắt đầu code).** Kế hoạch đầy đủ ở [ML-PLAN.md](ML-PLAN.md) (M0–M6).
+   - Dữ liệu thật: `sole_quantity` (số đã bán) trong `Cloth/savani-ao-nam/savani-products.json`; `handle` = `Product.slug` (khớp 226/226).
+   - Python + scikit-learn trong `ml/` (venv, không cần sudo) → xuất `src/data/ml-predictions.json` → trang `/admin/predictions` + nhãn ở trang sửa SP.
+   - **Đầu phiên mới hỏi người dùng 4 câu ở ML-PLAN.md mục 4** (yêu cầu của môn, tải lại dữ liệu Savani, ngưỡng, ai viết code).
